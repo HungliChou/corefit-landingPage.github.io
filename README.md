@@ -46,6 +46,7 @@ npm run build && cp -r download dist/ && cp logo.png logo-384.webp dist/ && npm 
 1. `config.ts`：`APP_STATUS` 改成 `'live'`（React 頁面會改顯示 App Store 徽章與下載按鈕、FAQ 第一題換成「可以下載了嗎？」、頁尾顯示 Apple 商標聲明；中文頁的「加 LINE 參加公測」按鈕會自動消失）。
    - 公測按鈕連結集中在 `config.ts` 的 `BETA_LINE_URL`；`download/index.html` 的 `BETA_LINE_URL` 在填了 `IOS_APPSTORE_URL` 後就不會顯示。
    - `public/go/beta/index.html`（轉傳用短網址 corefit-ai.com/go/beta/）的兩處 LINE 網址改成 `https://apps.apple.com/app/id6757706921`，說明文字一起改。
+   - `public/join/index.html`（教練轉給學員的加入說明 corefit-ai.com/join/）：步驟 1 從 TestFlight 改成 App Store 下載（按鈕連 `https://apps.apple.com/app/id6757706921`、拿掉 TestFlight 說明與「Beta 版已額滿」那題 FAQ）、頁首「公開測試版」字樣改掉。
 2. `index.html` 與 `en/index.html` 的 `<head>`，把「公開測試中」（中文頁，2026-12 起）／「Coming soon」（英文頁）改掉：
    - `<meta name="description">`
    - `og:description`、`twitter:description`

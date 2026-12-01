@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070912">
+  <!-- 教練轉傳給學員的安裝與加入說明（公測期間）。上架當天：步驟 1 改成 App Store 下載（見 README「上架當天切換清單」）。 -->
+  <meta name="robots" content="noindex">
+  <title>加入教練的學員名單｜CoreFit</title>
+  <meta name="description" content="你的教練用 CoreFit 排課表。照著 5 個步驟安裝 CoreFit、把 ID 給教練、接受邀請，約 5 分鐘完成。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CoreFit">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://www.corefit-ai.com/join/">
+  <meta property="og:title" content="你的教練邀請你用 CoreFit">
+  <meta property="og:description" content="照著 5 個步驟安裝、把 ID 給教練、接受邀請，約 5 分鐘完成。iPhone 專用。">
+  <meta property="og:image" content="https://www.corefit-ai.com/media/og-zh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070912;
+      --surface: #0E1220;
+      --surface-2: #151a2c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F6FB;
+      --text-2: #B4BBCC;
+      --text-3: #8A92A6;
+      --link: #8FB0FF;
+      --grad: linear-gradient(90deg, #2F6BFF, #7C4DFF);
+    }
+    * { box-sizing: border-box; }
+    html, body { background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--link); }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding-block: 28px 56px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .hero { margin-top: 36px; }
+    .eyebrow { margin: 0; color: var(--link); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 7.5vw, 38px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+    .lead { margin: 0; color: var(--text-2); }
+    .meta { margin: 14px 0 0; color: var(--text-3); font-size: 14px; }
+    ol.steps { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 12px; }
+    .num {
+      flex: none; width: 32px; height: 32px; border-radius: 9999px; background: var(--grad);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff;
+    }
+    .step h2 { margin: 0; font-size: 19px; line-height: 1.35; }
+    .step p, .step li { color: var(--text-2); }
+    .step p { margin: 12px 0 0; }
+    .step ul { margin: 10px 0 0; padding-left: 1.2em; }
+    .step li + li { margin-top: 4px; }
+    .step .path {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none;
+    }
+    .path li { margin: 0; }
+    .chip {
+      display: inline-block; padding: 3px 10px; border-radius: 9999px; background: var(--surface-2);
+      border: 1px solid var(--line-strong); color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.5;
+    }
+    .arrow { color: var(--text-3); font-size: 14px; }
+    b, strong { color: var(--text); font-weight: 600; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; margin-top: 16px; height: 52px; border-radius: 9999px;
+      background: var(--grad); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+      box-shadow: 0 10px 30px -12px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn:active { transform: scale(0.98); }
+    .note { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; line-height: 1.65; }
+    .faq { margin-top: 40px; }
+    .faq h2 { font-size: 20px; margin: 0 0 8px; }
+    details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--text-3); font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 8px 0 0; color: var(--text-2); }
+    footer { margin-top: 40px; color: var(--text-3); font-size: 14px; }
+    footer p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/"><img src="/logo-384.webp" alt="" width="32" height="32">CoreFit</a>
+
+    <section class="hero">
+      <p class="eyebrow">給教練的學員</p>
+      <h1>你的教練邀請你用 CoreFit</h1>
+      <p class="lead">教練會用 CoreFit 幫你排課表、看你的訓練紀錄。照下面 5 步做，大約 5 分鐘。</p>
+      <p class="meta">iPhone 專用（iOS 15.6 以上）・目前是公開測試版，免費下載</p>
+    </section>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-head"><span class="num">1</span><h2>安裝 CoreFit 公測版</h2></div>
+        <p>公測版透過 Apple 官方的 TestFlight 安裝，所以要先裝 TestFlight，再裝 CoreFit。<b>請用 iPhone 打開這一頁。</b></p>
+        <a class="btn" href="https://testflight.apple.com/join/yVgUTFS6" target="_blank" rel="noopener">打開安裝連結</a>
+        <ul>
+          <li>還沒有 TestFlight：在「步驟 1」點「在 App Store 上檢視」，先安裝 TestFlight</li>
+          <li>回到安裝連結，往下滑到「步驟 2」安裝 CoreFit（跳到 TestFlight 後按「接受」→「安裝」）</li>
+        </ul>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="num">2</span><h2>註冊並完成設定</h2></div>
+        <p>打開 CoreFit，選<b>「我是新朋友，開始訓練」</b>，回答幾個關於訓練目標的問題（大約 90 秒），再用 Email、Apple 或 Google 註冊。</p>
+        <ul>
+          <li>註冊後要<b>選一個用戶名稱，這就是你的 ID</b>（8–20 個字，英文、數字、_ 或 -），下一步會用到</li>
+          <li>問你要不要開通知時，請按<b>「開啟通知」</b>，教練的邀請和課表才收得到</li>
+        </ul>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="num">3</span><h2>把你的 ID 傳給教練</h2></div>
+        <ul class="path" aria-label="ID 的位置">
+          <li><span class="chip">個人</span></li><li class="arrow" aria-hidden="true">›</li>
+          <li><span class="chip">名字下面那行</span></li>
+        </ul>
+        <p>點下方「個人」分頁，你的名字下面那一行就是 ID。按旁邊的小複製圖示，再貼到 LINE 傳給教練。</p>
+        <p class="note">也可以到「夥伴」›「好友」›「加入好友」，在「我的 ID」旁邊按複製。</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="num">4</span><h2>接受教練的邀請</h2></div>
+        <p>教練送出邀請後，你會收到<b>「收到教練邀請」</b>通知，點開就會到邀請的位置。沒看到通知的話，自己打開也可以：</p>
+        <ul class="path" aria-label="教練邀請的位置">
+          <li><span class="chip">夥伴</span></li><li class="arrow" aria-hidden="true">›</li>
+          <li><span class="chip">好友</span></li><li class="arrow" aria-hidden="true">›</li>
+          <li><span class="chip">教練邀請</span></li>
+        </ul>
+        <p>確認是你的教練後，按<b>「接受」</b>，再按一次<b>「接受邀請」</b>就完成了。</p>
+        <p class="note">接受之前，教練看不到你的訓練紀錄。之後不想讓教練看，可以隨時到「夥伴」›「好友」›「我的教練」解除教練關係。</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="num">5</span><h2>開始練</h2></div>
+        <p>教練指派的課表會直接排進你的行事曆，同時收到<b>「收到新的課表」</b>通知：</p>
+        <ul>
+          <li><b>「訓練」</b>分頁的行事曆：在指派的那一天，課表旁邊是教練的頭像</li>
+          <li><b>「首頁」</b>的「今日課表」：當天要練的會出現在這裡</li>
+        </ul>
+        <p>練完照常記錄，教練就看得到你的完成狀況。</p>
+      </li>
+    </ol>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常見問題</h2>
+      <details>
+        <summary>我用 Android 可以嗎？</summary>
+        <p>目前只支援 iPhone（iOS 15.6 以上），還沒有 Android 版。</p>
+      </details>
+      <details>
+        <summary>安裝連結顯示「Beta 版已額滿」或打不開</summary>
+        <p>請加 CoreFit 的 <a href="https://lin.ee/VyxK2pL" target="_blank" rel="noopener">LINE 官方帳號</a>，傳「公測」，我們會給你最新的安裝方式。</p>
+      </details>
+      <details>
+        <summary>我已經在用 CoreFit 了</summary>
+        <p>直接從第 3 步開始：把 ID 傳給教練，再接受邀請就好。</p>
+      </details>
+      <details>
+        <summary>開頭的問題可以跳過嗎？</summary>
+        <p>不行，大約 90 秒就能答完。CoreFit 會用這些答案幫你排一份自己的計畫；教練指派的課表會另外排進行事曆，兩邊不衝突。</p>
+      </details>
+      <details>
+        <summary>教練會看到我哪些資料？</summary>
+        <p>接受邀請後，教練可以看到你的名稱和頭像、你自己排的課表與訓練紀錄（包含備註），也能指派課表給你、看到完成狀況。接受之前都看不到，之後也可以隨時解除。</p>
+      </details>
+    </section>
+
+    <footer>
+      <p>遇到問題？加 <a href="https://lin.ee/VyxK2pL" target="_blank" rel="noopener">CoreFit LINE 官方帳號</a>，或寫信到 support@corefit-ai.com</p>
+      <p><a href="/">認識 CoreFit</a></p>
+    </footer>
+  </main>
+</body>
+</html>
