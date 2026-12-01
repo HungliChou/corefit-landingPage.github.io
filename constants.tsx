@@ -263,6 +263,11 @@ export const CONTENT: Record<Lang, ContentData> = {
       firstLive: { q: 'CoreFit 可以下載了嗎？', a: '可以，CoreFit 已在 App Store 上架，免費下載。' },
       items: [
         {
+          q: '教練邀請我用 CoreFit，要怎麼開始？',
+          a: '照著學員加入說明一步一步做：安裝、註冊、把 ID 傳給教練、接受邀請，大約 5 分鐘。教練也可以直接把這頁轉給學員。',
+          link: { text: '學員加入說明', href: '/join/' },
+        },
+        {
           q: '支援哪些裝置？',
           a: '目前只支援 iPhone（iOS 15.6 以上），暫時沒有 Android 和 iPad 版，也還沒有串接 Apple\u00a0Health 或 Apple\u00a0Watch。',
         },

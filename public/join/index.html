@@ -87,6 +87,15 @@
     }
     .btn:active { transform: scale(0.98); }
     .note { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; line-height: 1.65; }
+    .shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 0; }
+    .shot { margin: 0; flex: 1 1 200px; max-width: 260px; min-width: 0; }
+    .shot img {
+      display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+    }
+    .shot--narrow { max-width: 220px; }
+    .shot a { display: block; }
+    .shot figcaption { margin-top: 6px; color: var(--text-3); font-size: 13px; line-height: 1.5; text-align: center; }
     .faq { margin-top: 40px; }
     .faq h2 { font-size: 20px; margin: 0 0 8px; }
     details { border-bottom: 1px solid var(--line); padding: 14px 0; }
@@ -107,6 +116,7 @@
       <p class="eyebrow">給教練的學員</p>
       <h1>你的教練邀請你用 CoreFit</h1>
       <p class="lead">教練會用 CoreFit 幫你排課表、看你的訓練紀錄。照下面 5 步做，大約 5 分鐘。</p>
+      <p class="meta">畫面截圖裡的「小安」「coach_alex」是示範帳號。</p>
       <p class="meta">iPhone 專用（iOS 15.6 以上）・目前是公開測試版，免費下載</p>
     </section>
 
@@ -117,8 +127,14 @@
         <a class="btn" href="https://testflight.apple.com/join/yVgUTFS6" target="_blank" rel="noopener">打開安裝連結</a>
         <ul>
           <li>還沒有 TestFlight：在「步驟 1」點「在 App Store 上檢視」，先安裝 TestFlight</li>
-          <li>回到安裝連結，往下滑到「步驟 2」安裝 CoreFit（跳到 TestFlight 後按「接受」→「安裝」）</li>
+          <li>回到安裝連結，往下滑到「步驟 2」點「在 TestFlight 中檢視」，跳到 TestFlight 後按「接受」→「安裝」</li>
         </ul>
+        <div class="shots">
+          <figure class="shot shot--narrow">
+            <a href="/join/media/testflight.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/testflight.webp" alt="TestFlight 安裝頁：步驟 1「在 App Store 上檢視」取得 TestFlight，步驟 2「在 TestFlight 中檢視」安裝 CoreFit" width="760" height="2270" loading="lazy"></a>
+            <figcaption>安裝連結打開後的畫面：先做步驟 1，再做步驟 2</figcaption>
+          </figure>
+        </div>
       </li>
 
       <li class="step">
@@ -128,6 +144,12 @@
           <li>註冊後要<b>選一個用戶名稱，這就是你的 ID</b>（8–20 個字，英文、數字、_ 或 -），下一步會用到</li>
           <li>問你要不要開通知時，請按<b>「開啟通知」</b>，教練的邀請和課表才收得到</li>
         </ul>
+        <div class="shots">
+          <figure class="shot">
+            <a href="/join/media/auth-choice.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/auth-choice.webp" alt="CoreFit 開啟畫面，下方按鈕「我是新朋友，開始訓練」" width="660" height="1434" loading="lazy"></a>
+            <figcaption>第一次打開：按「我是新朋友，開始訓練」</figcaption>
+          </figure>
+        </div>
       </li>
 
       <li class="step">
@@ -138,6 +160,16 @@
         </ul>
         <p>點下方「個人」分頁，你的名字下面那一行就是 ID。按旁邊的小複製圖示，再貼到 LINE 傳給教練。</p>
         <p class="note">也可以到「夥伴」›「好友」›「加入好友」，在「我的 ID」旁邊按複製。</p>
+        <div class="shots">
+          <figure class="shot">
+            <a href="/join/media/me-id.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/me-id.webp" alt="「個人」分頁上方：名字「小安」下面是 ID「xiaoan_fit」，旁邊有複製圖示" width="660" height="900" loading="lazy"></a>
+            <figcaption>「個人」分頁：名字下面就是 ID，按旁邊的圖示複製</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="/join/media/add-friend-id.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/add-friend-id.webp" alt="「加入好友」視窗上方的「我的 ID」，右邊有藍色複製鈕" width="660" height="750" loading="lazy"></a>
+            <figcaption>或在「加入好友」視窗的「我的 ID」複製</figcaption>
+          </figure>
+        </div>
       </li>
 
       <li class="step">
@@ -149,6 +181,16 @@
           <li><span class="chip">教練邀請</span></li>
         </ul>
         <p>確認是你的教練後，按<b>「接受」</b>，再按一次<b>「接受邀請」</b>就完成了。</p>
+        <div class="shots">
+          <figure class="shot">
+            <a href="/join/media/coach-invite.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/coach-invite.webp" alt="「夥伴」›「好友」最上方的「教練邀請」，教練 @coach_alex 的邀請卡有「拒絕」和「接受」" width="660" height="950" loading="lazy"></a>
+            <figcaption>「教練邀請」：先確認是你的教練，再按「接受」</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="/join/media/accept-dialog.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/accept-dialog.webp" alt="「接受教練邀請」確認視窗，按鈕「取消」與「接受邀請」" width="660" height="492" loading="lazy"></a>
+            <figcaption>再按一次「接受邀請」就完成</figcaption>
+          </figure>
+        </div>
         <p class="note">接受之前，教練看不到你的訓練紀錄。之後不想讓教練看，可以隨時到「夥伴」›「好友」›「我的教練」解除教練關係。</p>
       </li>
 
@@ -156,10 +198,20 @@
         <div class="step-head"><span class="num">5</span><h2>開始練</h2></div>
         <p>教練指派的課表會直接排進你的行事曆，同時收到<b>「收到新的課表」</b>通知：</p>
         <ul>
-          <li><b>「訓練」</b>分頁的行事曆：在指派的那一天，課表旁邊是教練的頭像</li>
-          <li><b>「首頁」</b>的「今日課表」：當天要練的會出現在這裡</li>
+          <li><b>「首頁」</b>的「今日課表」：當天要練的會出現在這裡，按「開始訓練」就能練</li>
+          <li><b>「訓練」</b>分頁的行事曆：切到指派的那一天就看得到</li>
         </ul>
-        <p>練完照常記錄，教練就看得到你的完成狀況。</p>
+        <p>點開課表就看得到教練排的動作、重量和備註。練完照常記錄，教練就看得到你的完成狀況。</p>
+        <div class="shots">
+          <figure class="shot">
+            <a href="/join/media/home-today.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/home-today.webp" alt="首頁「今日課表」列出教練指派的「上肢 A・推」，旁邊有「開始訓練」；下方「進行中的計畫」有教練指派的計畫" width="660" height="820" loading="lazy"></a>
+            <figcaption>「首頁」的今日課表：按「開始訓練」</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="/join/media/session-card.webp" target="_blank" rel="noopener" aria-label="開啟大圖"><img src="/join/media/session-card.webp" alt="教練指派的課表「上肢 A・推」：教練備註和 5 個動作的重量與次數" width="660" height="1290" loading="lazy"></a>
+            <figcaption>點開課表：教練排的動作、重量和備註</figcaption>
+          </figure>
+        </div>
       </li>
     </ol>
 
