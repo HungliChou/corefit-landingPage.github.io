@@ -322,6 +322,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       partner: '合作洽談',
       supportEmail: 'support@corefit-ai.com',
       partnerEmail: 'business@corefit-ai.com',
+      studentGuide: { label: '教練邀請你用 CoreFit？', text: '學員加入說明', href: '/join/' },
       legal: '條款與隱私',
       links: [
         { label: '服務條款', href: '/terms/' },
