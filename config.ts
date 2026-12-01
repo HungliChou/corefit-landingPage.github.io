@@ -5,10 +5,26 @@ export const APP_STATUS: AppStatus = 'prelaunch';
 export const IS_LIVE: boolean = (APP_STATUS as AppStatus) === 'live';
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6757706921';
 export const HERO_POSTER_TIME = 7.6; // flow-*-poster.webp 取格秒數
-// 社群帳號：建立後把 href 換成正式網址即可（目前為佔位 '#'，點了不會跳轉）
-export type SocialId = 'instagram' | 'facebook' | 'x';
-export const SOCIAL_LINKS: { id: SocialId; label: string; href: string }[] = [
-  { id: 'instagram', label: 'Instagram', href: '#' },
-  { id: 'facebook', label: 'Facebook', href: '#' },
-  { id: 'x', label: 'X', href: '#' },
-];
+// 上架前的公開測試入口：中文頁的按鈕連到 LINE 官方帳號，加好友後傳「公測」會自動回覆下載連結與安裝步驟。
+// 換成官網專用的 LINE 加好友連結時，這裡和 public/go/beta/index.html 兩處一起改。上架後（IS_LIVE）按鈕自動消失。
+export const BETA_LINE_URL = 'https://lin.ee/rcSnJa0';
+// 給人轉傳用的固定短網址 corefit-ai.com/go/beta：上架前導到 LINE，上架當天改導 App Store（見 README「上架當天切換清單」）。
+
+// 社群帳號（依語言分開；只放確認存在、公開可看的帳號）。
+export type SocialId = 'threads' | 'line' | 'youtube';
+export interface SocialLink {
+  id: SocialId;
+  label: string;
+  href: string;
+}
+export const SOCIAL_LINKS: Record<'zh' | 'en', SocialLink[]> = {
+  zh: [
+    { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@corefit.tw' },
+    { id: 'line', label: 'LINE', href: BETA_LINE_URL },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@corefit_tw' },
+  ],
+  en: [
+    { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@getcorefit' },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@getcorefit' },
+  ],
+};

@@ -83,6 +83,15 @@ export interface ContentData {
   };
   tags: Record<PlanTag, string>;
   status: { comingSoon: string; badgeAlt: string; badgeSrc: string; navDownload: string };
+  /** 上架前的公開測試入口（連到 LINE 官方帳號）。只有中文頁有；上架後（IS_LIVE）不顯示。 */
+  beta?: {
+    /** 首屏與收尾區的主按鈕文字。 */
+    cta: string;
+    /** 導覽列按鈕文字（較短）。 */
+    navCta: string;
+    /** 按鈕下方一句話：加好友後要做什麼。 */
+    hint: string;
+  };
   nav: { href: string; label: string }[];
   hero: {
     eyebrow: string;

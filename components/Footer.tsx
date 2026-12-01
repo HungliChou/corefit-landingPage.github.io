@@ -1,22 +1,18 @@
 import React from 'react';
 import { IS_LIVE, SOCIAL_LINKS } from '../config';
-import type { ContentData } from '../types';
+import type { SocialId } from '../config';
+import type { ContentData, Lang } from '../types';
 import CjkText from './CjkText';
 import CoreFitLogo from './CoreFitLogo';
-import { Facebook, Instagram } from 'lucide-react';
+import { AtSign, MessageCircle, Youtube } from 'lucide-react';
 
-// X 的標誌（lucide 只有舊版 Twitter 小鳥，所以自己畫）
-const XLogo: React.FC<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean | 'true' }> = ({ size = 18 }) => (
-  <svg width={size - 2} height={size - 2} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
+// 頁尾社群連結用「小圖示＋平台名稱」的膠囊：Threads、LINE 在 lucide 沒有品牌圖示，只放圖示認不出來，所以一律附上文字。
+const SOCIAL_ICONS: Record<SocialId, typeof AtSign> = { threads: AtSign, line: MessageCircle, youtube: Youtube };
 
-const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook, x: XLogo };
-
-const Footer: React.FC<{ content: ContentData; inert?: boolean }> = ({ content, inert }) => {
+const Footer: React.FC<{ content: ContentData; lang: Lang; inert?: boolean }> = ({ content, lang, inert }) => {
   const { footer, brand } = content;
-  const hasSocial = SOCIAL_LINKS.length > 0;
+  const social = SOCIAL_LINKS[lang];
+  const hasSocial = social.length > 0;
 
   return (
     <footer inert={inert} className="border-t border-line">
@@ -75,22 +71,19 @@ const Footer: React.FC<{ content: ContentData; inert?: boolean }> = ({ content, 
           {hasSocial && (
             <div>
               <h2 className="text-[14px] font-semibold text-ink">{footer.follow}</h2>
-              <ul className="mt-4 flex gap-3">
-                {SOCIAL_LINKS.map((s) => {
-                  const Icon = SOCIAL_ICONS[s.id];
-                  const placeholder = s.href === '#';
+              <ul className="mt-4 flex flex-wrap gap-2.5">
+                {social.map((link) => {
+                  const Icon = SOCIAL_ICONS[link.id];
                   return (
-                    <li key={s.id}>
+                    <li key={link.id}>
                       <a
-                        href={s.href}
-                        aria-label={s.label}
-                        title={s.label}
-                        {...(placeholder
-                          ? { onClick: (e: React.MouseEvent) => e.preventDefault() }
-                          : { target: '_blank', rel: 'noopener' })}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3.5 text-[14px] font-medium text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
                       >
-                        <Icon size={18} strokeWidth={2} aria-hidden="true" />
+                        <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                        {link.label}
                       </a>
                     </li>
                   );

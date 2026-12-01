@@ -1,12 +1,15 @@
 import React from 'react';
 import { ArrowDown } from 'lucide-react';
-import { APP_STORE_URL, IS_LIVE } from '../config';
+import { APP_STORE_URL, BETA_LINE_URL, IS_LIVE } from '../config';
 import type { ContentData } from '../types';
 import StatusChip from './StatusChip';
+import CjkText from './CjkText';
 
 interface StoreCtaProps {
   variant: 'hero' | 'final';
   status: ContentData['status'];
+  /** 上架前的公開測試入口；有值時主按鈕改成「加 LINE 參加公測」，原本的站內按鈕降為次要。 */
+  beta?: ContentData['beta'];
   /** Hero：「看看有哪些功能」→ #features；收尾：「看介紹影片」→ #film。 */
   secondary?: { label: string; href: string };
 }
@@ -14,9 +17,10 @@ interface StoreCtaProps {
 /**
  * 依 APP_STATUS 輸出 CTA：
  * - prelaunch：不顯示 Apple 徽章、不連 App Store，只顯示狀態說明文字（+ 站內錨點按鈕）。
+ *   有 beta（中文頁）時，另外顯示連到 LINE 官方帳號的公開測試按鈕。
  * - live：Apple 官方徽章（依 Apple 識別規範不改色、不變形）。
  */
-const StoreCta: React.FC<StoreCtaProps> = ({ variant, status, secondary }) => {
+const StoreCta: React.FC<StoreCtaProps> = ({ variant, status, secondary, beta }) => {
   if (IS_LIVE) {
     const badgeHeight = variant === 'hero' ? 52 : 56;
     return (
@@ -34,6 +38,47 @@ const StoreCta: React.FC<StoreCtaProps> = ({ variant, status, secondary }) => {
             {secondary.label}
           </a>
         )}
+      </div>
+    );
+  }
+
+  const betaButton = beta && (
+    <a href={BETA_LINE_URL} target="_blank" rel="noopener" className="btn btn-primary">
+      {beta.cta}
+    </a>
+  );
+
+  if (variant === 'hero' && beta) {
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {betaButton}
+          {secondary && (
+            <a href={secondary.href} className="btn btn-secondary">
+              {secondary.label}
+              <ArrowDown size={18} strokeWidth={2.25} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+        <p className="text-[14px] leading-[1.6] text-ink-3">
+          <CjkText text={beta.hint} />
+        </p>
+      </div>
+    );
+  }
+
+  if (variant === 'final' && beta) {
+    return (
+      <div className="flex flex-col items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {betaButton}
+          {secondary && (
+            <a href={secondary.href} className="btn btn-secondary">
+              {secondary.label}
+            </a>
+          )}
+        </div>
+        <StatusChip label={status.comingSoon} />
       </div>
     );
   }

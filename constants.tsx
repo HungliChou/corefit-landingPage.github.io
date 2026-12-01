@@ -1,4 +1,5 @@
 import { Activity, Bell, BookOpen, BrainCircuit, CirclePlay, ClipboardList, ListChecks, RefreshCw, Sparkles, TrendingUp, Users, WandSparkles } from 'lucide-react';
+import { BETA_LINE_URL } from './config';
 import type { ContentData, Lang } from './types';
 import appStoreBadgeEn from './app-store-badge-en.svg';
 import appStoreBadgeZhTw from './app-store-badge-zh-tw.svg';
@@ -27,10 +28,15 @@ export const CONTENT: Record<Lang, ContentData> = {
     },
     tags: { free: '免費', points: 'CorePoints', pro: 'Pro', coach: '教練版' },
     status: {
-      comingSoon: '即將登上 App Store',
+      comingSoon: '公開測試中・即將登上 App Store',
       badgeAlt: '在 App Store 下載',
       badgeSrc: appStoreBadgeZhTw,
       navDownload: '免費下載',
+    },
+    beta: {
+      cta: '加 LINE 參加公測',
+      navCta: '參加公測',
+      hint: '加好友後傳「公測」，{下載連結和安裝步驟}{馬上傳給你。}',
     },
     nav: [
       { href: '#features', label: '功能' },
@@ -249,7 +255,11 @@ export const CONTENT: Record<Lang, ContentData> = {
     },
     faq: {
       title: '常見問題',
-      firstPre: { q: 'CoreFit 什麼時候可以下載？', a: 'CoreFit 即將登上 App Store，{上架後}這裡就會放上下載連結。' },
+      firstPre: {
+        q: 'CoreFit 現在可以用嗎？',
+        a: '可以，目前{公開測試中}（iPhone 專用）。加 CoreFit 的 LINE 官方帳號並傳「公測」，{就會收到}下載連結和安裝步驟；{正式版}即將登上 App Store。',
+        link: { text: 'LINE 官方帳號', href: BETA_LINE_URL },
+      },
       firstLive: { q: 'CoreFit 可以下載了嗎？', a: '可以，CoreFit 已在 App Store 上架，免費下載。' },
       items: [
         {
@@ -296,7 +306,7 @@ export const CONTENT: Record<Lang, ContentData> = {
     },
     download: {
       title: '{今天該練什麼，}不用再猜。',
-      subPre: '上架後可免費下載，iPhone 專用{（iOS 15.6 以上）。}',
+      subPre: '現在{公開測試中，}加 LINE 傳「公測」{就能下載。}iPhone 專用{（iOS 15.6 以上）。}',
       subLive: '免費下載，先看看 AI 幫你排的計畫藍圖。iPhone 專用{（iOS 15.6 以上）。}',
       secondary: '看介紹影片',
     },

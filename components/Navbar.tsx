@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { APP_STORE_URL, IS_LIVE } from '../config';
+import { APP_STORE_URL, BETA_LINE_URL, IS_LIVE } from '../config';
 import type { ContentData } from '../types';
 import CoreFitLogo from './CoreFitLogo';
 
@@ -47,7 +47,7 @@ function switchLanguage(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
-  const { a11y, nav, status, brand } = content;
+  const { a11y, nav, status, brand, beta } = content;
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -138,6 +138,11 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
               {status.navDownload}
             </a>
           )}
+          {!IS_LIVE && beta && (
+            <a href={BETA_LINE_URL} target="_blank" rel="noopener" className="btn btn-primary btn-sm">
+              {beta.navCta}
+            </a>
+          )}
         </div>
 
         {/* <768：語言切換 + 漢堡鈕 */}
@@ -176,6 +181,19 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
               <li className="pb-3 pt-4">
                 <a href={APP_STORE_URL} target="_blank" rel="noopener" className="btn btn-primary w-full">
                   {status.navDownload}
+                </a>
+              </li>
+            )}
+            {!IS_LIVE && beta && (
+              <li className="pb-3 pt-4">
+                <a
+                  href={BETA_LINE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => setMenuOpen(false)}
+                  className="btn btn-primary w-full"
+                >
+                  {beta.cta}
                 </a>
               </li>
             )}

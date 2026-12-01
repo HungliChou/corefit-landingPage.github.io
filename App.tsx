@@ -98,7 +98,7 @@ const App: React.FC = () => {
           <Faq content={content} />
           <DownloadCta content={content} />
         </main>
-        <Footer content={content} inert={menuOpen} />
+        <Footer content={content} lang={lang} inert={menuOpen} />
       </MotionConfig>
     </LazyMotion>
   );

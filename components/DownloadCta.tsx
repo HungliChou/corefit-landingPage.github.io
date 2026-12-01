@@ -22,7 +22,7 @@ const DownloadCta: React.FC<{ content: ContentData }> = ({ content }) => {
               <CjkText text={IS_LIVE ? download.subLive : download.subPre} />
             </p>
             <div className="mt-9">
-              <StoreCta variant="final" status={status} secondary={{ label: download.secondary, href: '#film' }} />
+              <StoreCta variant="final" status={status} beta={content.beta} secondary={{ label: download.secondary, href: '#film' }} />
             </div>
           </div>
         </Reveal>
