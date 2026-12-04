@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
-import { IS_LIVE } from '../config';
+import { visibleFaqItems } from '../seo';
 import type { ContentData } from '../types';
 import LinkedText from './LinkedText';
 import CjkText from './CjkText';
@@ -8,7 +8,8 @@ import Reveal from './Reveal';
 
 const Faq: React.FC<{ content: ContentData }> = ({ content }) => {
   const { faq } = content;
-  const items = [IS_LIVE ? faq.firstLive : faq.firstPre, ...faq.items];
+  // 第一題依上架狀態切換；和 JSON-LD 的 FAQPage 共用同一份清單（seo.ts）。
+  const items = visibleFaqItems(faq);
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="section band">

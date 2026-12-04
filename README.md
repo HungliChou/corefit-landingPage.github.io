@@ -12,7 +12,7 @@ CoreFit（iPhone AI 健身課表 App）的官網，網址 <https://www.corefit-a
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 輸出到 dist/
+npm run build    # 輸出到 dist/（含預渲染，見下一節）
 npm run preview  # 預覽 build 結果
 ```
 
@@ -21,6 +21,26 @@ npm run preview  # 預覽 build 結果
 ```bash
 npm run build && cp -r download dist/ && cp logo.png logo-384.webp dist/ && npm run preview
 ```
+
+## 預渲染與 AI 爬蟲（GEO）
+
+GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬蟲不執行 JavaScript，所以 `npm run build` 會把整頁先渲染成 HTML：
+
+1. `vite build`：一般的瀏覽器 build（`dist/`）。
+2. `vite build --ssr entry-server.tsx`：把同一份 React 程式打包成 Node 模組到 `dist-ssr/`（不會部署、已 gitignore；設定在 `vite.config.ts` 的 `isSsrBuild` 分支，不複製 `public/`）。
+3. `node scripts/prerender.mjs`：
+   - 用 `react-dom/server` 的 `renderToString` 渲染中、英兩頁，取代 `dist/index.html`、`dist/en/index.html` 裡 `#root` 的靜態 fallback。原始 HTML 因此含有首屏、功能、方案與每一題 FAQ（問題與答案）的完整文字（中文頁約 5 KB → 約 100 KB、英文頁約 5 KB → 約 75 KB）。
+   - 把 HTML `<head>` 裡的 `<!--app-head-->` 標記換成 JSON-LD（`seo.ts` 產生：`Organization`（含頁尾社群帳號的 `sameAs`）、`WebSite`、`MobileApplication`、`FAQPage`），以及一段 `<noscript>` 樣式（沒有 JS 時，把 framer-motion 寫在行內的進場起始狀態 `opacity:0` 蓋掉）。
+   - 檢查 HTML 裡的 FAQ 與 JSON-LD 的 `FAQPage` 逐題一致、三個方案名稱都在 HTML 裡；任何一項對不上就讓 build 失敗（CI 不會部署）。
+
+注意：
+
+- **JSON-LD 不要手寫在 HTML 裡**，改 `seo.ts`；文字一律取自 `constants.tsx`／`config.ts`，所以文案與 `APP_STATUS` 一改就自動同步（FAQ 第一題依上架狀態切換；`downloadUrl` 只在 `IS_LIVE` 時才加）。
+- **瀏覽器端不做 hydration**：`index.tsx` 仍用 `createRoot`，載入後重新渲染、取代預渲染的 HTML（畫面相同，使用者感覺不到）。原因是第一次渲染沒辦法保證和 build 時一致：中文斷行（`CjkText` 用 `Intl.Segmenter` 斷詞，Node 與各瀏覽器的 ICU 斷詞結果不同）、桌機／手機的功能區版面（`matchMedia`）、reduced-motion 都在瀏覽器端才決定；用 `hydrateRoot` 會出現 hydration mismatch 錯誤並整頁重繪。預渲染的 HTML 是給爬蟲與 JS 載入前看的快照。
+- 元件的第一次 render 不能直接讀 `window`／`document`／`localStorage`（build 時在 Node 執行）；要讀就放在 `useEffect` 裡或先檢查 `typeof window`。
+- 本機看預渲染結果：`npm run build && npx vite preview`，再 `curl -A GPTBot http://localhost:4173/`。
+
+`public/llms.txt`（<https://www.corefit-ai.com/llms.txt>）是給 AI 工具讀的網站摘要（[llms.txt](https://llmstxt.org/) 慣例）：只寫網站上已經寫過的事實，文案、方案內容或上架狀態改了要一起改（不會自動同步）。
 
 ## 部署
 
@@ -50,11 +70,12 @@ npm run build && cp -r download dist/ && cp logo.png logo-384.webp dist/ && npm 
 2. `index.html` 與 `en/index.html` 的 `<head>`，把「公開測試中」（中文頁，2026-12 起）／「Coming soon」（英文頁）改掉：
    - `<meta name="description">`
    - `og:description`、`twitter:description`
-   - `<main>` 裡靜態 fallback 的 `<p>`（JS 載入前與搜尋引擎看到的內容）
-3. JSON-LD：上架後再於兩個 HTML 的 `@graph` 加回 `MobileApplication` 節點（含 `offers`：`{"@type":"Offer","price":"0","priceCurrency":"USD"}`）。評分只能用 App Store 的真實資料，不可自行填寫。
+   - `<main>` 裡靜態 fallback 的 `<p>`（build 後會被預渲染的完整頁面取代，實際上只在 `npm run dev` 看得到；仍一併改掉）
+3. JSON-LD：由 `seo.ts` 在 build 時產生，不用手改——`APP_STATUS` 改成 `'live'` 後，`MobileApplication` 會自動加上 `downloadUrl`（App Store），`FAQPage` 第一題也會換成上架版。評分（`aggregateRating`）只能用 App Store 的真實資料，不可自行填寫。
 4. `download/index.html`：`IOS_APPSTORE_URL` 填 `https://apps.apple.com/app/id6757706921`。
 5. （可選）首屏與介紹影片換回含下載徽章的完整版：依上表來源重新轉檔，不再截尾。
 6. `public/sitemap.xml`：首頁兩筆的 `<lastmod>` 改成上架日期。
+7. `public/llms.txt`：開頭摘要與「Platform and availability」的「public beta／coming soon to the App Store」改成已上架，加上 App Store 連結 `https://apps.apple.com/app/id6757706921`。
 
 ## 已知取捨
 

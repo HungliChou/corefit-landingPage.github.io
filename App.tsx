@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { CONTENT } from './constants';
 import { useLang } from './hooks';
+import type { Lang } from './types';
 
 import SkipLink from './components/SkipLink';
 import Navbar, { LANG_POS_KEY, LANG_PROBE } from './components/Navbar';
@@ -17,10 +18,12 @@ import Footer from './components/Footer';
 
 /**
  * 帶錨點進站（/#plans、/en/#faq、切換語言後的 /en/#plans）時捲到該區塊；切換語言時還會還原在區塊內的相對位置。
- * index.html 的靜態 fallback 沒有這些 id，瀏覽器自己的錨點捲動在 React 渲染前就跑完了，所以要補做。
+ * build 時預渲染的 HTML 雖然有這些 id，但瀏覽器自己的錨點捲動可能發生在 Tailwind 產生樣式與 React 重新渲染之前
+ * （桌機的功能區還會從滑動列換成三欄），各瀏覽器不保證停在正確位置，所以照舊補做一次。
  * - 用 requestAnimationFrame：Tailwind Play CDN 以 MutationObserver 產生 class，要等它跑完版面才正確。
  * - 一律瞬間跳轉（不走 html 的 smooth scroll），並沿用 CSS 的 scroll-margin-top。
- * - 已經不在頂端（瀏覽器還原了捲動位置）就不動；字型載入後版面若有位移、且使用者還沒捲動，再對齊一次。
+ * - 重新整理／上一頁進來、且已經不在頂端（瀏覽器還原了捲動位置）就不動；一般進站時，瀏覽器對預渲染 HTML
+ *   做的錨點捲動會讓 scrollY > 0，這種情況照樣重新對齊。字型載入後版面若有位移、且使用者還沒捲動，再對齊一次。
  */
 function useInitialHashScroll() {
   useEffect(() => {
@@ -39,7 +42,7 @@ function useInitialHashScroll() {
     } catch {
       /* 忽略 */
     }
-    if (!id || (ratio === null && window.scrollY > 0)) return;
+    if (!id || (ratio === null && window.scrollY > 0 && isRestoredNavigation())) return;
 
     let cancelled = false;
     let landedAt = -1;
@@ -74,11 +77,22 @@ function useInitialHashScroll() {
   }, []);
 }
 
-const App: React.FC = () => {
+/** 重新整理或上一頁／下一頁進站（瀏覽器會還原捲動位置）。讀不到 Navigation Timing 時當作是，沿用舊行為。 */
+function isRestoredNavigation(): boolean {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    return !nav || nav.type === 'reload' || nav.type === 'back_forward';
+  } catch {
+    return true;
+  }
+}
+
+/** lang 只在 build 時預渲染（entry-server.tsx）傳入；瀏覽器端不傳，由 <html lang> 決定。 */
+const App: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
   useInitialHashScroll();
 
   // 語言由 <html lang> 決定：/ 為中文、/en/ 為英文（切換語言是整頁導覽）。
-  const lang = useLang();
+  const lang = useLang(langProp);
   const content = CONTENT[lang];
   // 手機選單展開時，略過連結、<main> 與 <footer> 設為 inert。
   const [menuOpen, setMenuOpen] = useState(false);

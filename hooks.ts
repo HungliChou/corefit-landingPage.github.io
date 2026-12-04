@@ -35,11 +35,13 @@ export function usePrefersReducedMotion(): boolean {
 
 /** 語言只由 <html lang> 決定（/ 為中文、/en/ 為英文），不讀 navigator.language、不寫 localStorage。 */
 export function readLang(): Lang {
+  if (typeof document === 'undefined') return 'zh';
   return document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
 }
 
-export function useLang(): Lang {
-  const [lang] = useState<Lang>(readLang);
+/** build 時預渲染（entry-server.tsx，沒有 document）由呼叫端直接指定語言；瀏覽器端不傳，照 <html lang>。 */
+export function useLang(initial?: Lang): Lang {
+  const [lang] = useState<Lang>(() => initial ?? readLang());
   return lang;
 }
 

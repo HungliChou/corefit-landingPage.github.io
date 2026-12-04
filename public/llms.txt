@@ -1,0 +1,58 @@
+# CoreFit
+
+> CoreFit is an iPhone app with an AI coach for strength training. It builds a long-term, periodized plan (8, 12, or 16 weeks) around your goal, experience, training days, and equipment, then builds each new week from what you actually logged and how your weekly check-in went. Smart Fill suggests the weight and reps for every set, and logging works offline. Free to start; Pro and Coach subscriptions add more. Currently in public beta and coming soon to the App Store.
+
+繁體中文摘要：CoreFit 是 iPhone 專用的 AI 健身課表與重訓紀錄 App。AI 教練依你的目標、經驗、每週天數和器材排出 8、12 或 16 週的週期化計畫，每週再依你實際的紀錄與回報排好下一週；智能填重先算好每組重量，沒訊號也能記錄。免費開始，目前公開測試中，即將登上 App Store。
+
+## What it is
+
+- An AI workout planner and workout logger for iPhone (iOS 15.6 or later), in English and Traditional Chinese.
+- The AI Evolving Plan is a long-term plan that adapts every week: you check in on sleep, soreness, pain, and next week's equipment, and the AI coach builds the next week from your logs and explains why. You can also tweak the current week anytime (swap exercises, cut volume only, or let the AI coach decide).
+- CoreFit gives training guidance, not medical advice.
+
+## Who it's for
+
+- People who lift and don't want to piece programs together or guess their working weight before every set.
+- People training at home or with just dumbbells: you choose the equipment you have, and official sessions include bodyweight and dumbbell categories.
+- Coaches who manage students or teams (Coach plan).
+
+## Core features
+
+- Specialized AI coach: a periodized plan of 8, 12, or 16 weeks; preview the full plan blueprint for free before you commit. Deload weeks are scheduled by plan length, and missing 3 or more weeks starts the plan with a re-entry week.
+- Weekly adjustment: report sleep, soreness, pain, and equipment; exercises that load a painful area are swapped for gentler ones or left out.
+- Smart Fill: double progressive overload from your recent logs. Same weight and one more rep per set until every set reaches the top of the range, then one weight step heavier (2.5 kg / 5 lb) and back to the target reps. It steps back after repeated misses, eases off after a training break, and shows the reason for every number.
+- Workout logging: one tap per set, automatic rest timer, offline logging that syncs when you're back online, kg or lb, supersets (creating and editing requires Pro).
+- Muscle fatigue: front and back body maps of each muscle group's fatigue from the last 7 days, plus warm-ups and stretches for today's muscles.
+- Exercise library: more than 300 exercises with 3D demo animations and step-by-step cues; search by equipment or muscle.
+- Metrics and PRs: personal records, estimated 1RM trend, total volume, and weight-versus-reps charts per exercise; workout share cards; a training calendar.
+- Partners and Coach: share plans with friends (Pro); Coach adds students, teams, assigning a whole plan at once, a completion matrix, and team and student analytics.
+- Also: official programs and sessions, one-off AI programs, your own programs and templates, and training reminders.
+
+## Pricing
+
+- Free: workout logging, rest timer, offline mode, 300+ exercises with demos, muscle fatigue, metrics and personal records, selected official programs and sessions, 1 saved program and 2 templates, and a free AI plan blueprint preview. New accounts get Week 1 of the AI plan free (once, during onboarding).
+- Pro: everything in Free, plus all official programs and sessions, unlimited programs and templates, creating and editing supersets, sharing plans with friends, and CorePoints reset to 300 every month (no rollover).
+- Coach: everything in Pro, plus inviting students (you see their training once they accept), assigning programs, teams, the completion matrix and analytics, 10 student seats included (seat packs of 10, 20, or 30 available as one-time purchases), and CorePoints reset to 450 every month (no rollover).
+- CorePoints power the AI features (building plans, generating next week, tweaks, and Smart Fill). Logging, timers, the exercise library, and plans you already have never use points. Point packs can be bought in the app and don't expire.
+- Pro and Coach are available monthly, quarterly, or yearly, and you can cancel anytime. Prices vary by region and are shown in the app. A free trial is available for eligible new subscribers (Apple determines eligibility).
+
+## Platform and availability
+
+- iPhone only, iOS 15.6 or later. No Android or iPad version yet, and no Apple Health or Apple Watch integration yet.
+- Public beta (iPhone) now: add the CoreFit LINE official account and send 「公測」 to receive the download link and install steps (see the Traditional Chinese site). The App Store release is coming soon.
+- Signing up, AI plan building, and Smart Fill need a connection; workout logging works offline after you sign in.
+- Training data export is not available yet (it is on the roadmap); you can share a single workout as an image or text.
+
+## Links
+
+- [CoreFit website (繁體中文)](https://www.corefit-ai.com/): full feature list, plans, and FAQ in Traditional Chinese
+- [CoreFit website (English)](https://www.corefit-ai.com/en/): full feature list, plans, and FAQ in English
+- [FAQ (English)](https://www.corefit-ai.com/en/#faq)
+- [Student joining guide (繁體中文)](https://www.corefit-ai.com/join/): for students whose coach invited them to CoreFit
+- [Privacy Policy](https://www.corefit-ai.com/en/privacy/) / [隱私權政策](https://www.corefit-ai.com/privacy/)
+- [Terms of Service](https://www.corefit-ai.com/en/terms/) / [服務條款](https://www.corefit-ai.com/terms/)
+- [Delete Account](https://www.corefit-ai.com/en/delete-account/) / [刪除帳號](https://www.corefit-ai.com/delete-account/)
+- Support: support@corefit-ai.com
+- Partnerships: business@corefit-ai.com
+- Threads: [@getcorefit](https://www.threads.com/@getcorefit) (English), [@corefit.tw](https://www.threads.com/@corefit.tw) (繁體中文)
+- YouTube: [@getcorefit](https://www.youtube.com/@getcorefit) (English), [@corefit_tw](https://www.youtube.com/@corefit_tw) (繁體中文)
