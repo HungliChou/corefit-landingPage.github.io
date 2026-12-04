@@ -197,7 +197,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         { title: '照著練，一鍵記錄', body: '智能填重先算好重量，{做完一組按一下}，{休息自動倒數。}' },
         { title: '每週回報，下週更貼近你', body: '回報睡眠、痠痛和哪裡會痛，AI 教練依{這週的紀錄}{排好下一週。}' },
       ],
-      note: '新帳號註冊 7 天內，透過新手引導生成第 1 週課表，首次免費。',
+      note: '新帳號透過新手引導生成第 1 週課表，首次免費（每個帳號一次）。',
     },
     film: {
       eyebrow: '影片',
@@ -219,7 +219,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             '部分官方計畫與課程',
             '可存 1 個計畫、2 個模板',
             '免費預覽 AI 演進計畫藍圖',
-            '新帳號在新手引導中生成的第 1 週課表免費{（限註冊 7 天內一次）}',
+            '新帳號在新手引導中生成的第 1 週課表免費{（每個帳號一次）}',
           ],
         },
         {
@@ -280,12 +280,28 @@ export const CONTENT: Record<Lang, ContentData> = {
           a: '一般課表排好就固定不變。演進計畫會依你每週實際的訓練紀錄和回報重新排下一週，AI 教練也會說明為什麼這樣排；週中遇到狀況，也能隨時微調。',
         },
         {
+          q: '智能填重怎麼決定重量？會看 RPE 嗎？',
+          a: '照你這個動作最近的紀錄做{雙重漸進超負荷：}還沒做到次數上限，就同重量多做 1 下；每組都做滿，就加一級重量（2.5 公斤／5 磅），{次數回到目標。}同一個重量連兩次沒達標、{也沒有進步，}就退一級。智能填重看的是你記錄的{重量和次數，}不會依每組的 RPE 或 RIR 評分調整；只有{沒有紀錄、}或這次的目標次數和上次差很多時，才會用「保留次數（RIR）」設定來估算重量。每個數字都會{顯示原因，}也都可以自己改。',
+        },
+        {
+          q: '停練一段時間再回來，重量會怎麼算？',
+          a: '完全沒練 2 週，智能填重先照上次的數字、{不加重；}停 3 週以上，從{輕約 10%} 重新開始。單一動作超過 4 週沒練，從{輕約 10%} 開始；超過 12 週，{輕約 15%。}之後再照雙重漸進{慢慢加回去。}這是參考運動科學對停訓的研究：力量大約能維持 3 週，之後下降會加快，一篇針對運動員的回顧研究發現，停訓約 7 週後力量平均少了約 14%（McMaster 等人，Sports\u00a0Medicine，2013）；美國 NSCA 與 CSCCa 的回訓指引（2019）也指出，{休息後剛回來的前幾週}{最容易受傷。}所以先輕一點，讓身體{重新適應強度，}再把重量加回去。確切的週數和百分比是我們依這些研究訂的{保守設定，}不是醫療建議。AI 演進計畫缺課 3 週以上，也會先安排{一週回歸週。}',
+        },
+        {
+          q: 'AI 演進計畫有減量週嗎？',
+          a: '有，依計畫長度固定安排：例如 8 週計畫在第 4、8 週，12 週計畫在第 6、12 週，最後一週是{收尾減量。}減量週{組數不變，}外加重量約減 15%，徒手或計時動作的次數、秒數約減 20%。如果連續兩週恢復不佳（痠痛偏高、睡不好或完成率偏低），或兩個以上主要動作{連續退步，}而原本的減量週就在兩週內，會{提前到這週。}',
+        },
+        {
           q: 'CorePoints 怎麼運作？',
-          a: 'AI 排課、每週生成下一週、微調和智能填重會使用 CorePoints。{訂閱點數}{每月重置}，Pro 為 300 點、{教練版為 450 點}，當月{沒用完的}點數不會累積到下個月；也可以在 App 內單獨購買點數包。{記錄訓練}、計時器、動作庫和{已排好的課表}都不扣點。',
+          a: 'AI 排課、每週生成下一週、微調和智能填重會使用 CorePoints。{訂閱點數}{每月重置}，Pro 為 300 點、{教練版為 450 點}，當月{沒用完的}點數不會累積到下個月；也可以在 App 內單獨購買點數包，{點數包不會過期，}會先用完當月的訂閱點數{才扣點數包。}{記錄訓練}、計時器、動作庫和{已排好的課表}都不扣點。',
         },
         {
           q: 'Pro 和教練版差在哪裡？',
           a: 'Pro 解鎖全部官方計畫與課程、不限數量的計畫與模板、超級組，以及把課表分享給夥伴。教練版包含 Pro 的全部功能，再加上{學員管理}：可以邀請學員（對方接受後才能查看他的訓練紀錄），並直接把課表指派給學員；也能把學員分成團隊、{一次指派整份計畫，}再用{完成矩陣}和{團隊與學員分析}掌握每個人的進度。學員看不到團隊名單和你的私人備註；課表標題預設會帶隊名，{每次指派時都可以關掉。}內含 {10 個學員席位。}',
+        },
+        {
+          q: '教練版的學員席位怎麼算？',
+          a: '教練版{內含 10 個席位。}已接受邀請的學員，和還在等對方回覆的邀請，{各佔 1 個席位；}移除學員或取消邀請{就會釋出。}需要更多可以購買{席位包（10、20 或 30 個），}一次買斷、不會過期，{加在原本的 10 個之上；}席位在教練版訂閱{有效期間使用。}',
         },
         {
           q: '有免費試用嗎？',
@@ -298,7 +314,15 @@ export const CONTENT: Record<Lang, ContentData> = {
         { q: '沒有網路可以用嗎？', a: '登入後就能離線記錄訓練，恢復連線會自動同步。註冊、AI 排課和智能填重需要連網。' },
         {
           q: '練到不舒服或受傷怎麼辦？',
-          a: '在每週回報或微調時回報疼痛部位，相關動作會換成較溫和的替代動作，或先移除。{CoreFit 提供的是}訓練建議，不能取代醫療診斷；疼痛持續{或加劇時，}請先停止訓練，並諮詢醫師或物理治療師。',
+          a: '在每週回報、微調或建立計畫時{告訴我們哪裡會痛：}會加重那個部位負擔的動作，會換成{較溫和的替代動作}或先移除；其他相關動作{先不加重，}疼痛持續就{減少組數，}回報好轉後才{逐步加回來。}{CoreFit 提供的是}訓練建議，不能取代醫療診斷；疼痛持續{或加劇時，}請先停止訓練，並諮詢醫師或物理治療師。',
+        },
+        {
+          q: '可以匯出訓練資料嗎？',
+          a: '目前還不行，{匯出功能正在規劃中。}現在可以把單次訓練{分享成圖片或文字；}如果需要個人資料的副本，可以寫信到 support@corefit-ai.com 提出申請，{我們會在技術可行的範圍內提供。}',
+        },
+        {
+          q: '取消訂閱後，我的紀錄和課表會怎樣？',
+          a: '訓練紀錄、你建立的計畫和模板{都會保留，}不會被刪除。取消後，{到這期結束前}付費功能都能照常使用；到期後回到免費版，超過免費額度（1 個計畫、2 個模板）時{不能再新增，}但原本的都還在、{也能照常練；}進行中的 AI 演進計畫也能繼續練。訂閱附的點數{到期後歸零，}單獨購買的點數包{不會過期。}',
         },
         {
           q: '怎麼取消訂閱或刪除帳號？',
@@ -536,7 +560,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           body: "Share how you slept, what's sore, and anything that hurts. Your AI coach builds next week from this week's training.",
         },
       ],
-      note: 'Week 1 is free for new accounts: generate it during onboarding within 7\u00a0days of signing up (one time only).',
+      note: 'Week 1 is free for new accounts: generate it during onboarding (once per account).',
     },
     film: {
       eyebrow: 'Video',
@@ -558,7 +582,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Selected official programs and sessions',
             '1\u00a0saved program and 2\u00a0templates',
             'Free AI plan blueprint preview',
-            'Week 1 free for new accounts (once, during onboarding, within 7\u00a0days of\u00a0sign-up)',
+            'Week 1 free for new accounts (once, during onboarding)',
           ],
         },
         {
@@ -613,12 +637,28 @@ export const CONTENT: Record<Lang, ContentData> = {
           a: 'A regular program stays fixed. The Evolving\u00a0Plan builds each new week from what you actually logged and how your check-in went, your AI coach explains the reasoning, and you can tweak the current week anytime.',
         },
         {
+          q: 'How does Smart Fill pick my weights? Does it use RPE?',
+          a: "It runs double progression on your recent logs for each exercise. Not at the top of the rep range yet: same weight, one more rep. Every set at the top: one step heavier (2.5\u00a0kg / 5\u00a0lb) and back to the target reps. Miss the target at the same weight twice in a row without improving, and it steps back one. Smart Fill works from the weights and reps you log; it doesn't adjust to per-set RPE or RIR ratings. A reps-in-reserve (RIR) setting is only used to estimate a weight when there's no history or today's target reps are far from last time. Every number shows its reason, and you can change any of them.",
+        },
+        {
+          q: 'I took time off. How does CoreFit handle coming back?',
+          a: "After 2\u00a0weeks with no training, Smart Fill repeats your last numbers instead of adding weight; after 3\u00a0weeks or more, it restarts about 10% lighter. A single exercise you haven't done in over 4\u00a0weeks restarts about 10% lighter, and after 12\u00a0weeks about 15% lighter. Then it builds back up with double progression. Why: research on training breaks finds strength mostly holds for about 3\u00a0weeks and then drops faster. One review of athletes found strength about 14% lower on average after roughly 7\u00a0weeks off (McMaster et\u00a0al., Sports\u00a0Medicine, 2013), and the NSCA and CSCCa return-to-training guidelines (2019) note that the first weeks back are when injuries are most likely. Starting a little lighter gives your body time to readjust before the weight goes back up. The exact cutoffs are our conservative choice based on that research, not medical advice. If you miss 3\u00a0weeks or more of an AI\u00a0Evolving\u00a0Plan, it also starts with a re-entry week.",
+        },
+        {
+          q: 'Does the AI\u00a0Evolving\u00a0Plan include deload weeks?',
+          a: 'Yes, on a fixed schedule by plan length: for example weeks 4 and 8 of an 8-week plan, or weeks 6 and 12 of a 12-week plan, with the last week as a final taper. Deload weeks keep the same number of sets, cut external load by about 15%, and cut reps or time on bodyweight and timed exercises by about 20%. If your recovery is poor two weeks running (high soreness, poor sleep, or low completion), or two or more main lifts keep slipping, a deload due within the next 2\u00a0weeks moves up to this week.',
+        },
+        {
           q: 'How do CorePoints work?',
-          a: "AI features like building plans, generating next week, tweaks, and Smart Fill use CorePoints. Your subscription points reset each month to 300 on Pro or 450 on Coach, and unused subscription points don't roll over. You can also buy point packs in the app. Logging, timers, the library, and existing plans never use points.",
+          a: "AI features like building plans, generating next week, tweaks, and Smart Fill use CorePoints. Your subscription points reset each month to 300 on Pro or 450 on Coach, and unused subscription points don't roll over. You can also buy point packs in the app; pack points don't expire and are used after your monthly points. Logging, timers, the library, and existing plans never use points.",
         },
         {
           q: "What's the difference between Pro and Coach?",
           a: 'Pro unlocks every official program and session, unlimited programs and templates, supersets, and sharing with friends. Coach includes everything in Pro plus student management: invite students, see their training once they accept, and assign programs to them. You can also group students into teams, assign a whole plan at once, and follow everyone\'s progress with the completion matrix and team and student analytics. Students never see your team rosters or private notes. Session titles show the team name by default, and you can turn that off each time you assign. Coach includes 10\u00a0student\u00a0seats.',
+        },
+        {
+          q: 'How do Coach student seats work?',
+          a: "Coach includes 10\u00a0student\u00a0seats. Each accepted student and each invite still waiting for a reply uses one seat; removing a student or cancelling an invite frees it. Need more? Seat packs (10, 20, or 30\u00a0seats) are a one-time purchase that never expires and adds to the 10 you have. Seats are available while your Coach subscription is active.",
         },
         {
           q: 'Is there a free trial?',
@@ -634,7 +674,15 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: 'What if something hurts?',
-          a: 'Report the area in your weekly check-in or a tweak, and related exercises are swapped for gentler alternatives or left out. CoreFit gives training guidance, not medical advice. If pain persists or gets worse, stop training and see a doctor or physical therapist.',
+          a: 'Tell us where it hurts in your weekly check-in, a tweak, or plan setup. Exercises that load that area are swapped for gentler alternatives or left out; related exercises stop progressing, their sets come down if the pain continues, and they build back after you report it\'s better. CoreFit gives training guidance, not medical advice. If pain persists or gets worse, stop training and see a doctor or physical therapist.',
+        },
+        {
+          q: 'Can I export my training data?',
+          a: "Not yet; export is on our roadmap. Today you can share a single workout as an image or text. If you need a copy of your personal data, email support@corefit-ai.com and we'll provide it where technically feasible.",
+        },
+        {
+          q: 'What happens to my data if I cancel?',
+          a: "Your workout history and the programs and templates you made stay; nothing is deleted. After you cancel, paid features keep working until the end of the current period. Then you're on Free: if you're over the free limit (1\u00a0program, 2\u00a0templates) you can't add more, but everything you have stays and you can keep training it, including an AI\u00a0Evolving\u00a0Plan in progress. Subscription points reset to zero when the subscription ends; points from packs you bought don't expire.",
         },
         {
           q: 'How do I cancel my subscription or delete my account?',
