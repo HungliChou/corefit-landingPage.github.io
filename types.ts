@@ -135,6 +135,8 @@ export interface ContentData {
     partner: string;
     supportEmail: string;
     partnerEmail: string;
+    // 教練版介紹頁（/coach/、/en/coach/）入口。
+    coachGuide?: { label: string; text: string; href: string };
     // 學員加入說明頁（/join/）入口；只有中文版有（說明頁只做中文）。
     studentGuide?: { label: string; text: string; href: string };
     legal: string;

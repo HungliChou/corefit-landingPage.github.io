@@ -66,6 +66,7 @@ GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬蟲不執行 JavaSc
 1. `config.ts`：`APP_STATUS` 改成 `'live'`（React 頁面會改顯示 App Store 徽章與下載按鈕、FAQ 第一題換成「可以下載了嗎？」、頁尾顯示 Apple 商標聲明；中文頁的「加 LINE 參加公測」按鈕會自動消失）。
    - 公測按鈕連結集中在 `config.ts` 的 `BETA_LINE_URL`；`download/index.html` 的 `BETA_LINE_URL` 在填了 `IOS_APPSTORE_URL` 後就不會顯示。
    - `public/go/beta/index.html`（轉傳用短網址 corefit-ai.com/go/beta/）的兩處 LINE 網址改成 `https://apps.apple.com/app/id6757706921`，說明文字一起改。
+   - `public/coach/index.html`、`public/en/coach/index.html`（教練版介紹）：hero 下方的公測／Coming soon 說明與行動按鈕改成 App Store 下載。中文頁的公測說明在 12/13 公測結束時就要先改成上架通知。
    - `public/join/index.html`（教練轉給學員的加入說明 corefit-ai.com/join/）：步驟 1 從 TestFlight 改成 App Store 下載（按鈕連 `https://apps.apple.com/app/id6757706921`、拿掉 TestFlight 說明與「Beta 版已額滿」那題 FAQ）、頁首「公開測試版」字樣改掉。
 2. `index.html` 與 `en/index.html` 的 `<head>`，把「公開測試中」（中文頁，2026-12 起）／「Coming soon」（英文頁）改掉：
    - `<meta name="description">`
@@ -76,6 +77,12 @@ GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬蟲不執行 JavaSc
 5. （可選）首屏與介紹影片換回含下載徽章的完整版：依上表來源重新轉檔，不再截尾。
 6. `public/sitemap.xml`：首頁兩筆的 `<lastmod>` 改成上架日期。
 7. `public/llms.txt`：開頭摘要與「Platform and availability」的「public beta／coming soon to the App Store」改成已上架，加上 App Store 連結 `https://apps.apple.com/app/id6757706921`。
+
+## 流量分析（GA4）
+
+- 每一頁 `<head>` 都有一行 `<script src="/ga.js" async></script>`；評估 ID（`G-SS70YG1FJT`，GA4 資源裡的「CoreFit 官網」網站串流，和 App 同一個資源）只寫在 `public/ga.js`。新增頁面時要加這一行。
+- 只有在 corefit-ai.com 網域才會送；本機預覽與 build 預渲染不送。
+- 不開 Google 信號與廣告個人化；歐洲經濟區、英國、瑞士訪客預設 `analytics_storage: denied`（沒有同意橫幅）。隱私權政策第七節有對應說明，改設定要一起改政策。
 
 ## 已知取捨
 

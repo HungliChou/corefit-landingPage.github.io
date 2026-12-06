@@ -48,6 +48,7 @@
 - [CoreFit website (繁體中文)](https://www.corefit-ai.com/): full feature list, plans, and FAQ in Traditional Chinese
 - [CoreFit website (English)](https://www.corefit-ai.com/en/): full feature list, plans, and FAQ in English
 - [FAQ (English)](https://www.corefit-ai.com/en/#faq)
+- [CoreFit for Coaches (English)](https://www.corefit-ai.com/en/coach/) / [教練版介紹 (繁體中文)](https://www.corefit-ai.com/coach/): teams, whole-plan assignments, the completion matrix, Student Status Monitor, analytics, and student seats
 - [Student joining guide (繁體中文)](https://www.corefit-ai.com/join/): for students whose coach invited them to CoreFit
 - [Privacy Policy](https://www.corefit-ai.com/en/privacy/) / [隱私權政策](https://www.corefit-ai.com/privacy/)
 - [Terms of Service](https://www.corefit-ai.com/en/terms/) / [服務條款](https://www.corefit-ai.com/terms/)

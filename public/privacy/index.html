@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
+  <script src="/ga.js" async></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoreFit 隱私權政策 | CoreFit</title>
   <meta name="description" content="CoreFit 隱私權政策，說明資料蒐集、使用、第三方服務、AI 資料處理與帳號刪除。" />
@@ -153,7 +154,7 @@
       <span class="eyebrow">CoreFit Legal</span>
       <article>
 <h1>CoreFit 隱私權政策</h1>
-<p><strong>最後更新日期：2026 年 11 月 1 日</strong> <strong>生效日期：2026 年 10 月 26 日</strong></p>
+<p><strong>最後更新日期：2026 年 12 月 6 日</strong> <strong>生效日期：2026 年 10 月 26 日</strong></p>
 <p>歡迎使用 CoreFit（以下稱「本 App」或「本服務」）。我們重視您的隱私權，本隱私權政策說明我們如何蒐集、使用、儲存及保護您的個人資料。請在使用本服務前詳閱本政策。</p>
 <hr />
 <h2>一、關於我們</h2>
@@ -189,7 +190,7 @@
 <h3>3.4 我們「不」蒐集的資料</h3>
 <p>為明確起見，本 App <strong>不會</strong>蒐集以下資料：</p>
 <ul>
-  <li>精確地理位置（GPS）或粗略定位資料</li>
+  <li>精確地理位置（GPS）或裝置定位資料（App 不會要求定位權限；第七節的分析服務只會依 IP 位址推估國家或城市層級的大致地區）</li>
   <li>裝置廣告識別碼（IDFA、GAID）</li>
   <li>通訊錄或電話號碼</li>
   <li>簡訊、通話紀錄</li>
@@ -221,11 +222,11 @@
 <tr><td><strong>AI 個人化功能</strong></td><td>依據您的健身目標、偏好、體態資料及訓練歷史，透過 AI 生成個人化訓練計畫與重量建議</td></tr>
 <tr><td><strong>社交與教練功能</strong></td><td>管理好友/學員關係、送出與回應教練邀請、分享訓練內容、發送應用程式內通知與推播；提供教練的學員管理、團隊分組、課表指派與訓練統計分析</td></tr>
 <tr><td><strong>訂閱與購買管理</strong></td><td>驗證訂閱狀態、管理 Pro/Coach 功能權限、處理點數、席位包、退款或恢復購買</td></tr>
-<tr><td><strong>服務改善</strong></td><td>了解功能使用情況以改善產品體驗（目前未使用第三方分析工具）</td></tr>
+<tr><td><strong>服務改善</strong></td><td>了解功能使用情況、當機與錯誤原因，以改善產品體驗。App 使用 Firebase Analytics 與 Firebase Crashlytics，官網使用 Google Analytics（見第七節）；這些統計不包含您的姓名、Email 或帳號 ID</td></tr>
 <tr><td><strong>客戶支援</strong></td><td>回應您的問題或請求</td></tr>
 <tr><td><strong>法律遵循</strong></td><td>遵守適用法律法規要求</td></tr>
 </tbody></table></div>
-<p>未經您的同意，我們<strong>不會</strong>將您的個人資料提供或分享給第三方用於廣告投放、行銷或資料分析用途。我們也<strong>不會</strong>出售您的個人資料。</p>
+<p>除第七節列出、代我們處理服務改善統計的服務商外，未經您的同意，我們<strong>不會</strong>將您的個人資料提供或分享給第三方用於廣告投放、行銷或資料分析用途。我們也<strong>不會</strong>出售您的個人資料。</p>
 <hr />
 <h2>六、AI 功能與資料處理</h2>
 <p>本 App 的 AI 功能（AI 訓練計畫生成、智慧填重建議）由 OpenAI 提供技術支援。當您使用 AI 功能時：</p>
@@ -247,7 +248,7 @@
 </ul>
 <hr />
 <h2>七、第三方服務</h2>
-<p>本 App 使用以下第三方服務，這些服務可能依其各自的隱私權政策處理您的部分資料：</p>
+<p>本 App 與 CoreFit 官網（www.corefit-ai.com）使用以下第三方服務，這些服務可能依其各自的隱私權政策處理您的部分資料：</p>
 <div class="table-wrap"><table><thead><tr><th>服務商</th><th>用途</th><th>可能處理的資料</th><th>隱私政策連結</th></tr></thead><tbody>
 <tr><td><strong>Appwrite Cloud</strong></td><td>後端服務（帳號驗證、資料庫、檔案儲存）</td><td>帳號資料、個人檔案、訓練資料、頭像圖片</td><td><a href="https://appwrite.io/policy/privacy">https://appwrite.io/policy/privacy</a></td></tr>
 <tr><td><strong>RevenueCat</strong></td><td>訂閱管理與應用程式內購買處理</td><td>匿名用戶 ID、訂閱狀態、購買紀錄（不含信用卡資訊）</td><td><a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></td></tr>
@@ -256,6 +257,10 @@
 <tr><td><strong>Apple Sign-In</strong></td><td>Apple 帳號登入</td><td>Apple 提供的姓名、Email（可選擇隱藏）</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td><strong>Apple / Google 付費系統</strong></td><td>訂閱與購買交易處理</td><td>交易資訊（由平台直接管理）</td><td>見各平台隱私政策</td></tr>
 <tr><td><strong>YouTube</strong></td><td>動作示範影片與使用者自訂影片連結播放</td><td>影片播放相關技術資料（依 YouTube/Google 政策處理）</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td><strong>Firebase Analytics（Google）</strong></td><td>App 使用統計（了解哪些功能被使用、轉換與留存情形）</td><td>App 安裝識別碼、裝置型號、作業系統與 App 版本、裝置語言、依 IP 推估的大致地區、功能使用事件與訂閱方案類型；不包含姓名、Email、帳號 ID 或訓練內容</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td><strong>Firebase Crashlytics（Google）</strong></td><td>App 當機與錯誤回報（僅正式版）</td><td>當機與錯誤紀錄、安裝識別碼、裝置型號、作業系統與 App 版本；不包含姓名、Email 或帳號 ID</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+<tr><td><strong>Firebase Cloud Messaging（Google）</strong></td><td>推播通知傳送</td><td>裝置推播權杖（token）</td><td><a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td></tr>
+<tr><td><strong>Google Analytics（官網）</strong></td><td>官網瀏覽統計（例如從哪裡進到官網、看了哪些頁面）</td><td>瀏覽的頁面、來源網站、瀏覽器與裝置類型、依 IP 推估的大致地區，以及分析 Cookie（例如 _ga）。未開啟 Google 信號與廣告個人化；來自歐洲經濟區、英國與瑞士的訪客預設不設定分析 Cookie</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 </tbody></table></div>
 <p>未經您的同意，我們<strong>不會</strong>將您的個人資料提供或分享給廣告商、資料仲介商或其他以廣告為目的的第三方，也不會出售您的個人資料。</p>
 <hr />
@@ -362,7 +367,7 @@
 </ul>
 <p>我們將盡力在收到您的聯繫後 30 天內回覆。</p>
 <hr />
-<p><em>本隱私權政策最後更新於 2026 年 11 月 1 日。</em></p>
+<p><em>本隱私權政策最後更新於 2026 年 12 月 6 日。</em></p>
       </article>
     </main>
     <footer>© 2026 CoreFit. All Rights Reserved.</footer>

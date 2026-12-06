@@ -38,4 +38,16 @@
     <loc>https://www.corefit-ai.com/en/delete-account/</loc>
     <lastmod>2026-10-26</lastmod>
   </url>
+  <url>
+    <loc>https://www.corefit-ai.com/coach/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.corefit-ai.com/coach/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.corefit-ai.com/en/coach/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.corefit-ai.com/en/coach/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.corefit-ai.com/coach/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.corefit-ai.com/en/coach/"/>
+    <lastmod>2026-12-06</lastmod>
+  </url>
 </urlset>

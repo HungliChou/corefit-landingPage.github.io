@@ -346,6 +346,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       partner: '合作洽談',
       supportEmail: 'support@corefit-ai.com',
       partnerEmail: 'business@corefit-ai.com',
+      coachGuide: { label: '你是教練？', text: '教練版介紹', href: '/coach/' },
       studentGuide: { label: '教練邀請你用 CoreFit？', text: '學員加入說明', href: '/join/' },
       legal: '條款與隱私',
       links: [
@@ -706,6 +707,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       partner: 'Partnerships',
       supportEmail: 'support@corefit-ai.com',
       partnerEmail: 'business@corefit-ai.com',
+      coachGuide: { label: 'Are you a coach?', text: 'CoreFit for Coaches', href: '/en/coach/' },
       legal: 'Legal',
       links: [
         { label: 'Terms of Service', href: '/en/terms/' },

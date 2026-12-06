@@ -52,6 +52,14 @@ const Footer: React.FC<{ content: ContentData; lang: Lang; inert?: boolean }> = 
                   {footer.partnerEmail}
                 </a>
               </li>
+              {footer.coachGuide && (
+                <li>
+                  <span className="block text-[13px] text-ink-3">{footer.coachGuide.label}</span>
+                  <a href={footer.coachGuide.href} className="link-quiet mt-1 inline-block whitespace-nowrap">
+                    {footer.coachGuide.text}
+                  </a>
+                </li>
+              )}
               {footer.studentGuide && (
                 <li>
                   <span className="block text-[13px] text-ink-3">{footer.studentGuide.label}</span>
