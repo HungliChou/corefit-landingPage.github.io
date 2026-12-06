@@ -730,6 +730,73 @@ button.film-cover:focus-visible { outline-offset: -4px; }
  * 結尾回到頁面底色，接下一個「方案」區塊。 */
 .film-bg { background: linear-gradient(180deg, #0b0e1a 0%, #121a44 50%, #070912 100%); }
 
+/* ---------- Coach（首頁教練版區塊） ---------- */
+
+/* 紫色光暈落在右側畫面後方，和上一區影片的藍色做出區隔 */
+.coach-bg {
+  background:
+    radial-gradient(48% 42% at 76% 46%, rgba(124, 77, 255, 0.22), transparent 72%),
+    var(--bg);
+}
+@media (max-width: 1023px) {
+  .coach-bg { background: radial-gradient(80% 30% at 50% 44%, rgba(124, 77, 255, 0.22), transparent 72%), var(--bg); }
+}
+
+/* 兩張 App 畫面（720×949，本身是淡紫底的圓角卡）：並排、右邊那張往下錯開，不重疊 */
+.coach-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  width: min(100%, 480px);
+  padding-bottom: 48px;
+}
+.coach-shot {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+}
+.coach-shot--front { grid-column: 1; grid-row: 1; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95), 0 0 70px -24px rgba(124, 77, 255, 0.6); }
+.coach-shot--back { grid-column: 2; grid-row: 1; margin-top: 48px; }
+@media (min-width: 1280px) { .coach-shots { width: min(100%, 540px); gap: 20px; } }
+
+.coach-points { display: grid; gap: 0; max-width: 620px; margin-inline: auto; }
+@media (min-width: 640px) { .coach-points { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+/* 1024–1279 左欄只有約 460px，兩欄會擠出單字斷行，改回單欄 */
+@media (min-width: 1024px) and (max-width: 1279px) { .coach-points { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .coach-points { margin-inline: 0; } }
+.coach-point { display: flex; gap: 14px; padding-block: 18px; border-top: 1px solid var(--line); text-align: left; }
+.coach-point__icon { width: 40px; height: 40px; flex: none; background: rgba(124, 77, 255, 0.16); color: #c7b6ff; }
+
+/* 功能格（≥1024）最後一格的空位：「你是教練？」小卡，連到 #coach */
+.feat--teaser {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(124, 77, 255, 0.24), transparent 70%),
+    var(--surface);
+  border-color: rgba(143, 176, 255, 0.22);
+}
+.feat-teaser {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 28px;
+  color: inherit;
+  text-decoration: none;
+}
+.feat-teaser__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--focus);
+}
+.feat-teaser:hover .feat-teaser__link { text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- Navbar ---------- */
 
 .site-header {

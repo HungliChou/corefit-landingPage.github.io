@@ -1,4 +1,21 @@
-import { Activity, Bell, BookOpen, BrainCircuit, CirclePlay, ClipboardList, ListChecks, RefreshCw, Sparkles, TrendingUp, Users, WandSparkles } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  Bell,
+  BookOpen,
+  BrainCircuit,
+  CirclePlay,
+  ClipboardList,
+  LayoutGrid,
+  ListChecks,
+  Radar,
+  RefreshCw,
+  Sparkles,
+  TrendingUp,
+  UserPlus,
+  Users,
+  WandSparkles,
+} from 'lucide-react';
 import { BETA_LINE_URL } from './config';
 import type { ContentData, Lang } from './types';
 import appStoreBadgeEn from './app-store-badge-en.svg';
@@ -44,6 +61,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       { href: '#film', label: '影片' },
       { href: '#plans', label: '方案' },
       { href: '#faq', label: '常見問題' },
+      { href: '/coach/', label: '教練版' },
     ],
     hero: {
       eyebrow: '每週跟著你演進的 AI 教練',
@@ -139,19 +157,6 @@ export const CONTENT: Record<Lang, ContentData> = {
           tags: ['free'],
           alt: '動作指標：最大重量（1RM）走勢圖，標出最近一次的峰值',
         },
-        {
-          ui: ['matrix'],
-          name: '夥伴・教練版',
-          icon: Users,
-          lead: '跟夥伴一起練，也能整隊帶學員',
-          body: '課表可以{傳給好友，}{對方練完}你會{收到通知。}教練版能{把學員分成團隊、}{整份計畫一次指派，}用{完成矩陣}和{團隊與學員分析}{掌握每個人的進度。}',
-          bullets: [
-            '加好友免費；分享課表需 Pro',
-            '教練版內含 10 個學員席位，{可加購席位包}；{學員可以隨時自行解除連結}',
-          ],
-          tags: ['pro', 'coach'],
-          alt: '完成矩陣：每位學員一列、每堂課一欄，標出完成、請假、缺席與未完成',
-        },
       ],
       swipeHint: '左右滑動看更多',
       listLabel: '主要功能',
@@ -184,7 +189,53 @@ export const CONTENT: Record<Lang, ContentData> = {
           title: '提醒與通知',
           body: '訓練日提醒、未完成訓練提醒；教練或好友{傳來新課表時，}{也會通知你。}',
         },
+        {
+          icon: UserPlus,
+          title: '跟夥伴一起練',
+          body: '課表可以{傳給好友，}{對方練完}你會{收到通知。}加好友免費，{分享課表需要 Pro。}',
+          tag: 'pro',
+        },
       ],
+    },
+    // 首頁教練版區塊。之後上線「套票與收款」時，在 items 加一筆、shots 換成對應畫面即可。
+    coach: {
+      eyebrow: '教練版',
+      title: '帶學員，{不用再一個一個追}',
+      body: '學員的課表、進度和狀況，{一個地方看完。}誰練了、誰還沒、{該關心誰，}{CoreFit 幫你整理好。}',
+      items: [
+        {
+          icon: Users,
+          title: '分團隊，整份計畫一次派',
+          body: '把學員分成團隊，{一位學員也能在多個團隊。}{整份計畫或單堂課}{一次派給全隊，}{預設全選，}{也能取消個別學員。}',
+        },
+        {
+          icon: LayoutGrid,
+          title: '完成矩陣',
+          body: '每位學員、每堂課{一張表看完：}完成、請假、缺席{一眼就知道。}學員自己改期，{也照新日期算。}',
+        },
+        {
+          icon: Radar,
+          title: '學員狀態監控提醒',
+          body: '太久沒練、疲勞偏高、{組數完成偏低，}App 自動列出{該關心的學員。}',
+        },
+        {
+          icon: BarChart3,
+          title: '團隊與學員分析',
+          body: '完成率、平均 RPE、訓練量、{訓練負荷，}{還有每個動作的進步走勢。}',
+        },
+      ],
+      note: '學員用{免費版}就能收課表；{教練版內含 10 個學員席位。}',
+      cta: { label: '看教練版介紹', href: '/coach/' },
+      secondary: { label: '教練版方案', href: '#plans' },
+      shots: [
+        { src: '/coach/media/c3-zh.webp', alt: '完成矩陣：每位學員每堂課的完成、未完成、請假、缺席' },
+        { src: '/coach/media/c5-zh.webp', alt: '團隊分析：完成率、平均 RPE、訓練量、每週完成率與訓練負荷圖' },
+      ],
+      teaser: {
+        title: '你是教練？',
+        body: '分團隊、整份計畫一次派、{完成矩陣}和{學員狀態監控提醒，}{都在教練版。}',
+        link: '往下看教練版',
+      },
     },
     how: {
       eyebrow: '運作方式',
@@ -393,6 +444,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       { href: '#film', label: 'Video' },
       { href: '#plans', label: 'Plans' },
       { href: '#faq', label: 'FAQ' },
+      { href: '/en/coach/', label: 'For coaches' },
     ],
     hero: {
       eyebrow: 'An AI coach that adapts weekly',
@@ -497,19 +549,6 @@ export const CONTENT: Record<Lang, ContentData> = {
           tags: ['free'],
           alt: 'Exercise metrics: the estimated 1RM trend chart with the latest peak marked',
         },
-        {
-          ui: ['matrix'],
-          name: 'Partners & Coach',
-          icon: Users,
-          lead: 'Train with friends. Coach a whole team.',
-          body: 'Share plans with friends and get notified when they finish. With Coach, assign plans to whole teams and track students with a completion matrix plus team and student analytics.',
-          bullets: [
-            'Adding friends is free; sharing plans requires Pro',
-            'Coach includes 10\u00a0student seats, with extra seat packs available; students can disconnect anytime',
-          ],
-          tags: ['pro', 'coach'],
-          alt: 'Completion matrix: one row per student and one column per session, marking completed, excused, absent, and overdue sessions',
-        },
       ],
       swipeHint: 'Swipe for more',
       listLabel: 'Key features',
@@ -542,7 +581,53 @@ export const CONTENT: Record<Lang, ContentData> = {
           title: 'Reminders',
           body: 'Training-day and missed-workout reminders, plus a heads-up when a coach or friend sends you a new plan.',
         },
+        {
+          icon: UserPlus,
+          title: 'Train with friends',
+          body: 'Send a plan to a friend and get notified when they finish it. Adding friends is free; sharing plans requires Pro.',
+          tag: 'pro',
+        },
       ],
+    },
+    // Homepage Coach section. When packages and payments ship, add an item here and swap the shots.
+    coach: {
+      eyebrow: 'For coaches',
+      title: 'Stop chasing students one message at a\u00a0time',
+      body: "Every student's plan, progress and status in one place. CoreFit shows you who's trained, who hasn't and who needs a check-in.",
+      items: [
+        {
+          icon: Users,
+          title: 'Teams and whole-plan assigning',
+          body: 'Group students into teams; one student can be on several. Assign a whole plan or a single session to the team at once. Everyone is selected by default, and you can untick anyone.',
+        },
+        {
+          icon: LayoutGrid,
+          title: 'Completion matrix',
+          body: 'Every student and every session on one grid: done, excused or missed at a glance. When a student reschedules, it counts on the new date.',
+        },
+        {
+          icon: Radar,
+          title: 'Student Status Monitor',
+          body: "Hasn't trained in a while, effort running high, fewer sets completed: CoreFit lists who needs a check-in.",
+        },
+        {
+          icon: BarChart3,
+          title: 'Team and student analytics',
+          body: 'Completion rate, average RPE, training volume, training load, and progress on any exercise.',
+        },
+      ],
+      note: 'Students join on the free plan. Coach includes 10\u00a0student\u00a0seats.',
+      cta: { label: 'See CoreFit for Coaches', href: '/en/coach/' },
+      secondary: { label: 'Coach pricing', href: '#plans' },
+      shots: [
+        { src: '/coach/media/c3-en.webp', alt: "Completion matrix: each student's sessions marked completed, overdue, excused or absent" },
+        { src: '/coach/media/c5-en.webp', alt: 'Team analytics: completion, average RPE, volume, weekly completion and training load charts' },
+      ],
+      teaser: {
+        title: 'Coaching students?',
+        body: 'Teams, whole-plan assigning, a completion matrix and Student Status Monitor are all in Coach.',
+        link: 'See what Coach does',
+      },
     },
     how: {
       eyebrow: 'How it works',

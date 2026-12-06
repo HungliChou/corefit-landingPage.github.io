@@ -18,7 +18,7 @@ interface NavbarProps {
  */
 export const LANG_POS_KEY = 'cf-lang-pos';
 export const LANG_PROBE = 0.35;
-const SECTION_IDS = ['top', 'features', 'more', 'how', 'film', 'plans', 'faq', 'download'];
+const SECTION_IDS = ['top', 'features', 'more', 'how', 'film', 'coach', 'plans', 'faq', 'download'];
 
 function switchLanguage(e: React.MouseEvent<HTMLAnchorElement>) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -80,7 +80,7 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
     if (!menuOpen) return;
     let mql: MediaQueryList;
     try {
-      mql = window.matchMedia('(min-width: 768px)');
+      mql = window.matchMedia('(min-width: 1024px)');
     } catch {
       return;
     }
@@ -118,12 +118,12 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
           </span>
         </a>
 
-        {/* ≥768：橫排連結 */}
-        <div className="hidden items-center gap-7 md:flex">
+        {/* ≥1024：橫排連結（加了「教練版」後 768–1023 放不下，改用選單） */}
+        <div className="hidden items-center gap-7 lg:flex">
           <ul className="flex items-center gap-7">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-[15px] font-medium text-ink-2 transition-colors hover:text-ink">
+                <a href={item.href} className="whitespace-nowrap text-[15px] font-medium text-ink-2 transition-colors hover:text-ink">
                   {item.label}
                 </a>
               </li>
@@ -145,8 +145,8 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
           )}
         </div>
 
-        {/* <768：語言切換 + 漢堡鈕 */}
-        <div className="flex items-center gap-1 md:hidden">
+        {/* <1024：語言切換 + 漢堡鈕 */}
+        <div className="flex items-center gap-1 lg:hidden">
           {langLink(
             'inline-flex h-11 min-w-[44px] items-center justify-center rounded-full px-3 text-[14px] font-semibold text-ink-2'
           )}
@@ -164,7 +164,7 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
         </div>
 
         {/* 手機選單面板放在同一個 <nav> 地標內；定位相對於 header（nav 本身沒有 position）。 */}
-        <div id="mobile-nav" className="mobile-nav md:hidden" hidden={!menuOpen}>
+        <div id="mobile-nav" className="mobile-nav lg:hidden" hidden={!menuOpen}>
           <ul className="wrap py-2">
             {nav.map((item) => (
               <li key={item.href} className="border-b border-line last:border-b-0">
@@ -202,7 +202,7 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
       </nav>
 
       {/* 選單展開時蓋住底下（已 inert）的頁面：調暗＋模糊，點一下就關閉選單。 */}
-      {menuOpen && <div className="mobile-scrim md:hidden" aria-hidden="true" onClick={() => setMenuOpen(false)} />}
+      {menuOpen && <div className="mobile-scrim lg:hidden" aria-hidden="true" onClick={() => setMenuOpen(false)} />}
     </header>
   );
 };

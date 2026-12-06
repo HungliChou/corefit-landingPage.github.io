@@ -5,6 +5,7 @@ import { useLang } from './hooks';
 import type { Lang } from './types';
 
 import SkipLink from './components/SkipLink';
+import Coach from './components/Coach';
 import Navbar, { LANG_POS_KEY, LANG_PROBE } from './components/Navbar';
 import Hero from './components/Hero';
 import Story from './components/Story';
@@ -108,6 +109,7 @@ const App: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
           <MoreFeatures content={content} />
           <HowItWorks content={content} />
           <Film content={content} lang={lang} />
+          <Coach content={content} />
           <Plans content={content} />
           <Faq content={content} />
           <DownloadCta content={content} />

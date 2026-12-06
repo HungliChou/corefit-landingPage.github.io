@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { useMediaQuery, usePrefersReducedMotion } from '../hooks';
 import type { Chapter, ContentData, Lang, UiShot } from '../types';
 import CjkText from './CjkText';
@@ -131,27 +131,60 @@ const FeatureText: React.FC<{ chapter: Chapter; content: ContentData; wide: bool
   );
 };
 
-/** ≥1024：三欄 bento。第一張（AI 教練）是橫跨兩欄的大卡，文字在左、畫面在右。 */
-const FeatureGrid: React.FC<StoryProps> = ({ content, lang }) => (
-  <ol className="feat-grid mt-10 xl:mt-12">
-    {content.features.chapters.map((chapter, i) => {
-      const wide = i === 0;
-      return (
-        <Reveal
-          key={chapter.name}
-          as="li"
-          amount={0.2}
-          y={16}
-          delay={wide ? 0 : ((i - 1) % 3) * 0.05}
-          className={`feat ${wide ? 'feat--wide' : ''}`}
-        >
-          <FeatureStage lang={lang} chapter={chapter} index={i} wide={wide} />
-          <FeatureText chapter={chapter} content={content} wide={wide} />
-        </Reveal>
-      );
-    })}
-  </ol>
-);
+/**
+ * 「你是教練？」小卡：三欄格子排不滿時補在最後一格，連到首頁的教練版區塊（#coach）。
+ * 只在桌機格子出現；手機滑動列不放，教練版區塊在下面不遠。
+ */
+const CoachTeaser: React.FC<{ content: ContentData; delay: number }> = ({ content, delay }) => {
+  const { teaser, eyebrow } = content.coach;
+  return (
+    <Reveal as="li" amount={0.2} y={16} delay={delay} className="feat feat--teaser">
+      <a href="#coach" className="feat-teaser">
+        <span className="feat__icon" aria-hidden="true">
+          <Users size={18} strokeWidth={2} />
+        </span>
+        <p className="eyebrow">{eyebrow}</p>
+        <h3 className="feat__name">
+          <CjkText text={teaser.title} tail={false} />
+        </h3>
+        <p className="feat__copy">
+          <CjkText text={teaser.body} />
+        </p>
+        <span className="feat-teaser__link">
+          {teaser.link}
+          <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
+        </span>
+      </a>
+    </Reveal>
+  );
+};
+
+/** ≥1024：三欄 bento。第一張（AI 教練）是橫跨兩欄的大卡，文字在左、畫面在右；最後一列沒排滿時補一張教練版小卡。 */
+const FeatureGrid: React.FC<StoryProps> = ({ content, lang }) => {
+  const chapters = content.features.chapters;
+  const cells = chapters.length + 1; // 大卡佔兩格
+  return (
+    <ol className="feat-grid mt-10 xl:mt-12">
+      {chapters.map((chapter, i) => {
+        const wide = i === 0;
+        return (
+          <Reveal
+            key={chapter.name}
+            as="li"
+            amount={0.2}
+            y={16}
+            delay={wide ? 0 : ((i - 1) % 3) * 0.05}
+            className={`feat ${wide ? 'feat--wide' : ''}`}
+          >
+            <FeatureStage lang={lang} chapter={chapter} index={i} wide={wide} />
+            <FeatureText chapter={chapter} content={content} wide={wide} />
+          </Reveal>
+        );
+      })}
+      {cells % 3 !== 0 && <CoachTeaser content={content} delay={((chapters.length - 1) % 3) * 0.05} />}
+    </ol>
+  );
+};
 
 /** 滑動列每張卡片的間距（卡寬＋gap）。 */
 function stride(rail: HTMLElement): number {

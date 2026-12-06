@@ -36,6 +36,13 @@ export interface MoreItem {
   link?: InlineLink;
 }
 
+/** 首頁教練版區塊的一個功能點。之後加「套票與收款」時，在 items 多加一筆即可。 */
+export interface CoachPoint {
+  icon: LucideIcon;
+  title: string;
+  body: string;
+}
+
 export interface Step {
   title: string;
   body: string;
@@ -114,6 +121,21 @@ export interface ContentData {
     next: string;
   };
   more: { eyebrow: string; title: string; items: MoreItem[] };
+  /** 首頁獨立的教練版區塊（#coach），主按鈕連到教練版介紹頁（/coach/、/en/coach/）。 */
+  coach: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    items: CoachPoint[];
+    /** 按鈕下方的小字（學員免費、內含席位）。 */
+    note: string;
+    cta: { label: string; href: string };
+    secondary: { label: string; href: string };
+    /** 右側兩張 App 畫面（public/coach/media/ 的裁圖，720×949）：第一張在前、第二張在後。 */
+    shots: [{ src: string; alt: string }, { src: string; alt: string }];
+    /** 功能格（≥1024 三欄）最後一格的空位：放一張「你是教練？」小卡，連到 #coach。 */
+    teaser: { title: string; body: string; link: string };
+  };
   how: { eyebrow: string; title: string; steps: Step[]; note: string };
   film: { eyebrow: string; title: string; body: string; closing: string };
   plans: {
