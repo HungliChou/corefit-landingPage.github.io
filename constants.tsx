@@ -16,7 +16,7 @@ import {
   Users,
   WandSparkles,
 } from 'lucide-react';
-import { BETA_LINE_URL } from './config';
+import { BETA_LINE_URL, KIT_FORM_IDS } from './config';
 import type { ContentData, Lang } from './types';
 import appStoreBadgeEn from './app-store-badge-en.svg';
 import appStoreBadgeZhTw from './app-store-badge-zh-tw.svg';
@@ -438,6 +438,18 @@ export const CONTENT: Record<Lang, ContentData> = {
       badgeSrc: appStoreBadgeEn,
       navDownload: 'Download free',
     },
+    notify: {
+      formId: KIT_FORM_IDS.trainee,
+      navCta: 'Get notified',
+      label: 'Email address',
+      placeholder: 'you@email.com',
+      button: 'Get notified',
+      sending: 'Sending…',
+      success: 'Almost done! Check your inbox and tap the button in our email to get your free PDFs.',
+      error: "Couldn't sign you up just now. Please try again, or email support@corefit-ai.com.",
+      hint: 'Get an email when CoreFit launches, plus 4 free training PDFs like the Plateau Checklist. Unsubscribe anytime. Privacy policy',
+      privacy: { text: 'Privacy policy', href: '/en/privacy/' },
+    },
     nav: [
       { href: '#features', label: 'Features' },
       { href: '#how', label: 'How it works' },
@@ -781,7 +793,7 @@ export const CONTENT: Record<Lang, ContentData> = {
     },
     download: {
       title: 'Stop guessing what to train today.',
-      subPre: 'Free to download once it launches. For iPhone (iOS\u00a015.6\u00a0or\u00a0later).',
+      subPre: 'Coming soon for iPhone (iOS\u00a015.6\u00a0or\u00a0later), free to download. Leave your email and we\'ll tell you the day it launches.',
       subLive: 'Download free and preview the plan blueprint AI builds for you. For iPhone (iOS\u00a015.6\u00a0or\u00a0later).',
       secondary: 'Watch the video',
     },

@@ -64,11 +64,16 @@ GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬蟲不執行 JavaSc
 
 ## 英文 email 名單（Kit）免費資源下載頁
 
+- Kit 帳號：business@corefit-ai.com（寄件人 CoreFit，已驗證寄件網域 corefit-ai.com：GoDaddy DNS 的 `ckespa`、`cka._domainkey`、`cka2._domainkey` 三筆 CNAME；**不要加 Kit 建議的 `_dmarc` TXT**，網域已有 p=quarantine 的 DMARC，兩筆會互相作廢）。
+- 表單：「Get notified」ID `10300585`（英文首頁首屏、收尾區，`components/NotifyForm.tsx`，ID 在 `config.ts` 的 `KIT_FORM_IDS`）；「Coach kit」ID `10300626`（`public/en/coach/index.html` 首屏，靜態頁，ID 寫在 form action）。兩個都用 fetch 送到 `https://app.kit.com/forms/<ID>/subscriptions`（Kit 允許跨網域），成功會送 GA4 事件 `generate_lead`（lead_source＝kit_trainee／kit_coach，不含 email）。
+- 寄信時用「訂閱了哪個表單」分開一般訓練者和教練（沒有另外設標籤）。
 - `public/en/free/`（一般訓練者：重量卡住檢查表、雙重漸進紀錄表、RPE／RIR 對照表、8 週入門計畫）與 `public/en/free/coach/`（教練：每週學員回報套件＋上面四份）：Kit 兩個表單（「Get notified」標籤 trainee、「Coach kit」標籤 coach）的確認信（Incentive）連到這兩頁。
 - 不給搜尋引擎收錄：兩頁都有 `<meta name="robots" content="noindex, nofollow">`、不放進 `sitemap.xml`；PDF 放在 `public/en/free/files/`，`robots.txt` 擋 `Disallow: /en/free/files/`。官網其他頁不要直接連 `/en/free/`（要經過 email 表單）。
 - PDF 原檔：`~/Desktop/CoreFit_上架素材/05_社群/英文_免費資源/`、`英文_重量卡住檢查表/`（HTML 原稿在各自的 `source/`）。重產 PDF 後要重新複製到 `public/en/free/files/`，檔名不變（確認信裡的連結指向下載頁，不直接指 PDF，但頁面上的檔案大小／頁數要一起更新）。
 
 ## 上架當天切換清單
+
+- 英文首頁的 email 表單（`NotifyForm`）在 `IS_LIVE` 後自動消失，改回 App Store 徽章；英文教練頁的 Coach kit 表單保留，但下方說明「We'll also email you when CoreFit Coach launches」與「Coming soon」那行要改。上架通知信由 Kit 手動寄（Broadcasts，收件人選兩個表單）。
 
 1. `config.ts`：`APP_STATUS` 改成 `'live'`（React 頁面會改顯示 App Store 徽章與下載按鈕、FAQ 第一題換成「可以下載了嗎？」、頁尾顯示 Apple 商標聲明；中文頁的「加 LINE 參加公測」按鈕會自動消失）。
    - 公測按鈕連結集中在 `config.ts` 的 `BETA_LINE_URL`；`download/index.html` 的 `BETA_LINE_URL` 在填了 `IOS_APPSTORE_URL` 後就不會顯示。

@@ -99,6 +99,8 @@ export interface ContentData {
     /** 按鈕下方一句話：加好友後要做什麼。 */
     hint: string;
   };
+  /** 上架前收 email 的表單（Kit）。只有英文頁有；上架後（IS_LIVE）不顯示。 */
+  notify?: NotifyContent;
   nav: { href: string; label: string }[];
   hero: {
     eyebrow: string;
@@ -167,4 +169,21 @@ export interface ContentData {
     trademark: string;
     copyright: string;
   };
+}
+
+export interface NotifyContent {
+  /** Kit 表單 ID（config.ts 的 KIT_FORM_IDS）。 */
+  formId: string;
+  /** 導覽列按鈕文字（連到收尾區的表單）。 */
+  navCta: string;
+  label: string;
+  placeholder: string;
+  button: string;
+  sending: string;
+  /** 送出成功後取代表單的訊息。 */
+  success: string;
+  error: string;
+  /** 表單下方一句話：留 email 會收到什麼。 */
+  hint: string;
+  privacy: InlineLink;
 }

@@ -10,6 +10,16 @@ export const HERO_POSTER_TIME = 7.6; // flow-*-poster.webp 取格秒數
 export const BETA_LINE_URL = 'https://lin.ee/VyxK2pL';
 // 給人轉傳用的固定短網址 corefit-ai.com/go/beta：上架前導到 LINE，上架當天改導 App Store（見 README「上架當天切換清單」）。
 
+// 英文 email 名單（Kit，帳號 business@corefit-ai.com）：表單 ID 在 Kit 表單編輯網址 app.kit.com/forms/designers/<ID>/edit。
+// 確認信（Kit 表單 Settings → Confirmation email）確認後導到 /en/free/（trainee）或 /en/free/coach/（coach），見 README「英文 email 名單」。
+export const KIT_FORM_IDS = {
+  /** 「Get notified」：英文首頁（首屏、收尾區）。 */
+  trainee: '10300585',
+  /** 「Coach kit」：英文教練頁 public/en/coach/index.html（靜態頁，ID 直接寫在 HTML 的 form action）。 */
+  coach: '10300626',
+} as const;
+export const kitSubscribeUrl = (formId: string) => `https://app.kit.com/forms/${formId}/subscriptions`;
+
 // 社群帳號（依語言分開；只放確認存在、公開可看的帳號）。
 export type SocialId = 'threads' | 'line' | 'youtube';
 export interface SocialLink {

@@ -47,7 +47,7 @@ function switchLanguage(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
-  const { a11y, nav, status, brand, beta } = content;
+  const { a11y, nav, status, brand, beta, notify } = content;
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -143,6 +143,11 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
               {beta.navCta}
             </a>
           )}
+          {!IS_LIVE && notify && (
+            <a href="#download" className="btn btn-primary btn-sm">
+              {notify.navCta}
+            </a>
+          )}
         </div>
 
         {/* <1024：語言切換 + 漢堡鈕 */}
@@ -194,6 +199,13 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
                   className="btn btn-primary w-full"
                 >
                   {beta.cta}
+                </a>
+              </li>
+            )}
+            {!IS_LIVE && notify && (
+              <li className="pb-3 pt-4">
+                <a href="#download" onClick={() => setMenuOpen(false)} className="btn btn-primary w-full">
+                  {notify.navCta}
                 </a>
               </li>
             )}

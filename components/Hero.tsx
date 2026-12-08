@@ -50,7 +50,7 @@ const Hero: React.FC<HeroProps> = ({ content, lang }) => {
               <CjkText text={hero.sub} />
             </m.p>
             <m.div className="mt-6 md:mt-10" {...item(3)}>
-              <StoreCta variant="hero" status={status} beta={content.beta} secondary={{ label: hero.cta, href: '#features' }} />
+              <StoreCta variant="hero" status={status} beta={content.beta} notify={content.notify} secondary={{ label: hero.cta, href: '#features' }} />
             </m.div>
             <m.p className="fine tnum mt-4 text-[13px] md:mt-6" {...item(4)}>
               {meta.items.map((parts, i) => (

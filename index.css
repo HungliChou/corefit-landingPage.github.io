@@ -259,6 +259,44 @@ button.btn-secondary {
 a.btn-primary:hover, button.btn-primary:hover { filter: brightness(1.08); }
 a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2); }
 
+/* ---------- Email 表單（英文頁上架前，Kit） ---------- */
+
+.notify { width: 100%; max-width: 480px; }
+.notify--center { margin-inline: auto; text-align: center; }
+.notify-form { display: flex; gap: 8px; }
+.notify-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* 16px 以上 iOS Safari 才不會自動放大 */
+}
+.notify-input::placeholder { color: var(--text-3); }
+.notify-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.notify-input:disabled, button.notify-btn:disabled { opacity: 0.6; cursor: default; }
+button.notify-btn { flex: none; }
+.notify-hint { margin-top: 10px; color: var(--text-3); font-size: 14px; line-height: 1.55; }
+.notify-hint--error { color: #ff9b9b; }
+.notify-done {
+  max-width: 480px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (max-width: 419px) {
+  .notify-form { flex-direction: column; }
+  button.notify-btn { width: 100%; }
+}
+
 /* 44×44 圓形控制鈕（影片暫停／播放） */
 button.icon-btn {
   display: inline-flex;
