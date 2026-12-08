@@ -76,12 +76,29 @@
     }
     .btn.ghost { background: transparent; border: 1px solid var(--line-strong); box-shadow: none; color: var(--text); }
     .btn:active { transform: scale(0.98); }
-    .kit { margin-top: 26px; max-width: 560px; padding: 20px; border-radius: 22px; border: 1px solid rgba(124, 77, 255, 0.45);
-      background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.18), transparent 60%), var(--surface); }
-    .kit .k { margin: 0; color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    .kit h2 { margin: 4px 0 6px; font-size: 20px; line-height: 1.3; }
-    .kit p.d { margin: 0; color: var(--text-2); font-size: 15px; }
-    .kit form { display: flex; gap: 8px; margin-top: 16px; }
+    .kit { margin-top: 28px; max-width: 540px; box-sizing: border-box; padding: 22px; border-radius: 24px; border: 1px solid rgba(124, 77, 255, 0.45);
+      background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--surface); display: flex; flex-direction: column; gap: 18px; }
+    .kit-top { display: flex; align-items: center; gap: 22px; }
+    .kit-fan { position: relative; flex: none; width: 196px; height: 118px; }
+    .kit-fan img { position: absolute; width: 78px; height: 101px; border-radius: 6px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .kit-fan img:nth-child(1) { left: 0; top: 10px; transform: rotate(-9deg); }
+    .kit-fan img:nth-child(2) { left: 38px; top: 4px; transform: rotate(-3deg); }
+    .kit-fan img:nth-child(3) { left: 76px; top: 4px; transform: rotate(3deg); }
+    .kit-fan img:nth-child(4) { left: 114px; top: 10px; transform: rotate(9deg); }
+    .kit-badge { position: absolute; right: -6px; top: -18px; width: 62px; height: 62px; border-radius: 9999px; background: var(--grad);
+      box-shadow: 0 8px 22px rgba(47, 107, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: rotate(12deg);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 900; letter-spacing: 0.04em; }
+    .kit-copy { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .kit-title { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+    .kit-title em { font-style: normal; white-space: nowrap; background: linear-gradient(90deg, #6f8cff, #b08cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .kit-items { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+    .kit-items span { white-space: nowrap; }
+    .kit-offer { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(124, 77, 255, 0.12);
+      border: 1px solid rgba(156, 134, 255, 0.28); color: #d9deea; font-size: 14.5px; line-height: 1.45; }
+    .kit-offer p { margin: 0; }
+    .kit-offer b { color: var(--text); font-weight: 700; }
+    .kit-offer svg { flex: none; }
+    .kit form { display: flex; gap: 8px; }
     .kit input {
       flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 20px; border-radius: 9999px; border: 1px solid var(--line-strong);
       background: var(--bg); color: var(--text); font: inherit; font-size: 16px;
@@ -90,10 +107,20 @@
     .kit input:focus { outline: 2px solid var(--link); outline-offset: 2px; }
     .kit button { flex: none; border: 0; cursor: pointer; font-family: inherit; }
     .kit input:disabled, .kit button:disabled { opacity: 0.6; cursor: default; }
-    .kit .hint { margin: 10px 0 0; color: var(--text-3); font-size: 13.5px; line-height: 1.55; }
+    .kit .hint { margin: -8px 0 0; color: var(--text-3); font-size: 13.5px; line-height: 1.55; }
     .kit .hint.err { color: #ff9b9b; }
-    .kit .done { margin: 16px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 15px; }
-    @media (max-width: 419px) { .kit form { flex-direction: column; } .kit button { width: 100%; } }
+    .kit .done { margin: 0; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--surface-2); color: var(--text); font-size: 15px; line-height: 1.5; }
+    @media (max-width: 559px) {
+      .kit { padding: 20px; gap: 14px; }
+      .kit-top { flex-direction: column; gap: 14px; }
+      .kit-fan { margin-right: 22px; }
+      .kit-copy { text-align: center; }
+      .kit-title { font-size: 25px; }
+      .kit-offer { align-items: flex-start; font-size: 14px; }
+      .kit form { flex-direction: column; }
+      .kit button { width: 100%; }
+      .kit .hint { margin-top: -4px; text-align: center; }
+    }
     .note { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; line-height: 1.6; }
     b, strong { color: var(--text); font-weight: 600; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -168,15 +195,30 @@
       <h1>Every student's plan, progress and status, <em>in one place</em></h1>
       <p class="lead">Group students into teams and assign a whole plan at once. CoreFit shows you who's trained, who hasn't and who needs a check-in, so you stop chasing people one message at a time. <b>Students join on the free plan.</b></p>
       <div class="kit" id="kit">
-        <p class="k">Free for coaches</p>
-        <h2>The Weekly Client Check-in Kit</h2>
-        <p class="d">A check-in form for your clients, a one-page review for your whole roster, and six ready-to-send messages. Fifteen minutes a week, and nobody slips through the cracks.</p>
+        <div class="kit-top">
+          <div class="kit-fan" aria-hidden="true">
+            <img src="/media/free/cover-rpe.webp" alt="" width="78" height="101" loading="lazy" decoding="async">
+            <img src="/media/free/cover-log.webp" alt="" width="78" height="101" loading="lazy" decoding="async">
+            <img src="/media/free/cover-plateau.webp" alt="" width="78" height="101" loading="lazy" decoding="async">
+            <img src="/media/free/cover-coach.webp" alt="" width="78" height="101" loading="lazy" decoding="async">
+            <span class="kit-badge">FREE</span>
+          </div>
+          <div class="kit-copy">
+            <p class="kit-title">Client check-in kit, <em>100% free</em></p>
+            <p class="kit-items"><span>Check-in form</span> · <span>Roster review</span> · <span>6 message templates</span> · <span>4 client guides</span></p>
+          </div>
+        </div>
+        <!-- Welcome offer: US Coach yearly welcome $64.99 vs $99.99 (35% off) is the deepest Coach discount; first period only. Keep in sync with CoreFit_Pricing.md. -->
+        <div class="kit-offer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b3a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg>
+          <p><b>Launch welcome offer:</b> new coaches get up to <b>35% off</b> their first Coach subscription.</p>
+        </div>
         <form action="https://app.kit.com/forms/10300626/subscriptions" method="post" data-kit-form>
           <label for="kit-email" class="sr-only">Email address</label>
           <input id="kit-email" type="email" name="email_address" required autocomplete="email" inputmode="email" placeholder="you@email.com">
-          <button type="submit" class="btn">Get the free kit</button>
+          <button type="submit" class="btn">Send me the free kit</button>
         </form>
-        <p class="hint" data-kit-hint>We'll also email you when CoreFit Coach launches. Unsubscribe anytime. <a href="/en/privacy/">Privacy policy</a></p>
+        <p class="hint" data-kit-hint>We'll also email you when CoreFit Coach launches. Unsubscribe anytime.</p>
       </div>
       <div class="cta-row">
         <a class="btn ghost" href="mailto:business@corefit-ai.com?subject=CoreFit%20for%20coaches">Talk to us</a>
@@ -321,7 +363,7 @@
           })
           .catch(function () {
             button.disabled = input.disabled = false;
-            button.textContent = 'Get the free kit';
+            button.textContent = 'Send me the free kit';
             hint.className = 'hint err';
             hint.setAttribute('role', 'alert');
             hint.textContent = "Couldn't sign you up just now. Please try again, or email business@corefit-ai.com.";

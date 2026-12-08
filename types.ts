@@ -176,6 +176,17 @@ export interface NotifyContent {
   formId: string;
   /** 導覽列按鈕文字（連到收尾區的表單）。 */
   navCta: string;
+  /** 免費 PDF 封面（扇形疊放，純裝飾）。 */
+  covers: string[];
+  /** 封面右上角的圓形貼紙。 */
+  badge: string;
+  /** 主標：title 後面接漸層的 titleEm。 */
+  title: string;
+  titleEm: string;
+  /** 主標下方：PDF 名稱一行。 */
+  items: string;
+  /** 迎新優惠提示：lead 粗體開頭，before + strong（粗體）+ after。數字依 CoreFit_Pricing.md 的 welcome 表，調價要一起改。 */
+  offer: { lead: string; before: string; strong: string; after: string };
   label: string;
   placeholder: string;
   button: string;
@@ -183,7 +194,6 @@ export interface NotifyContent {
   /** 送出成功後取代表單的訊息。 */
   success: string;
   error: string;
-  /** 表單下方一句話：留 email 會收到什麼。 */
+  /** 表單下方一句話。 */
   hint: string;
-  privacy: InlineLink;
 }

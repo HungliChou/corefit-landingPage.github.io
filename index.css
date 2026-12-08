@@ -259,10 +259,77 @@ button.btn-secondary {
 a.btn-primary:hover, button.btn-primary:hover { filter: brightness(1.08); }
 a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2); }
 
-/* ---------- Email 表單（英文頁上架前，Kit） ---------- */
+/* ---------- Email 表單卡片（英文頁上架前，Kit；NotifyForm） ---------- */
 
-.notify { width: 100%; max-width: 480px; }
-.notify--center { margin-inline: auto; text-align: center; }
+.notify-card {
+  width: 100%;
+  max-width: 540px;
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(124, 77, 255, 0.45);
+  background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+.notify-card--center { margin-inline: auto; }
+.notify-top { display: flex; align-items: center; gap: 22px; }
+.notify-fan { position: relative; flex: none; width: 196px; height: 118px; }
+.notify-cover {
+  position: absolute;
+  width: 78px;
+  height: 101px;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.notify-cover--0 { left: 0; top: 10px; transform: rotate(-9deg); }
+.notify-cover--1 { left: 38px; top: 4px; transform: rotate(-3deg); }
+.notify-cover--2 { left: 76px; top: 4px; transform: rotate(3deg); }
+.notify-cover--3 { left: 114px; top: 10px; transform: rotate(9deg); }
+.notify-badge {
+  position: absolute;
+  right: -6px;
+  top: -18px;
+  width: 62px;
+  height: 62px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  box-shadow: 0 8px 22px rgba(47, 107, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: rotate(12deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.notify-copy { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.notify-title { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--text); }
+.notify-title-em {
+  white-space: nowrap;
+  background: linear-gradient(90deg, #6f8cff, #b08cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.notify-items { color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.notify-offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(124, 77, 255, 0.12);
+  border: 1px solid rgba(156, 134, 255, 0.28);
+  color: #d9deea;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.notify-offer b { color: var(--text); font-weight: 700; }
+.notify-offer__icon { flex: none; color: #b3a4ff; }
 .notify-form { display: flex; gap: 8px; }
 .notify-input {
   flex: 1 1 auto;
@@ -271,7 +338,7 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
   padding: 0 20px;
   border-radius: 9999px;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
   font: inherit;
   font-size: 16px; /* 16px 以上 iOS Safari 才不會自動放大 */
@@ -280,21 +347,31 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
 .notify-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .notify-input:disabled, button.notify-btn:disabled { opacity: 0.6; cursor: default; }
 button.notify-btn { flex: none; }
-.notify-hint { margin-top: 10px; color: var(--text-3); font-size: 14px; line-height: 1.55; }
+.notify-hint { margin-top: -8px; color: var(--text-3); font-size: 13.5px; line-height: 1.55; }
 .notify-hint--error { color: #ff9b9b; }
 .notify-done {
-  max-width: 480px;
-  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
   border-radius: 16px;
-  border: 1px solid var(--line-strong);
   background: var(--surface-2);
   color: var(--text);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
-@media (max-width: 419px) {
+.notify-done__icon { flex: none; margin-top: 1px; color: var(--focus); }
+@media (max-width: 559px) {
+  .notify-card { padding: 20px; gap: 14px; }
+  .notify-top { flex-direction: column; gap: 14px; }
+  .notify-fan { margin-right: 22px; }
+  .notify-copy { text-align: center; }
+  .notify-title { font-size: 25px; }
+  .notify-offer { align-items: flex-start; font-size: 14px; }
+  .notify-offer__icon { margin-top: 1px; }
   .notify-form { flex-direction: column; }
   button.notify-btn { width: 100%; }
+  .notify-hint { margin-top: -4px; text-align: center; }
 }
 
 /* 44×44 圓形控制鈕（影片暫停／播放） */
