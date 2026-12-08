@@ -62,6 +62,12 @@ GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬蟲不執行 JavaSc
 
 上架前不可在影片或頁面上出現 App Store 徽章（Apple 只允許已上架的 App 使用）。
 
+## 英文 email 名單（Kit）免費資源下載頁
+
+- `public/en/free/`（一般訓練者：重量卡住檢查表、雙重漸進紀錄表、RPE／RIR 對照表、8 週入門計畫）與 `public/en/free/coach/`（教練：每週學員回報套件＋上面四份）：Kit 兩個表單（「Get notified」標籤 trainee、「Coach kit」標籤 coach）的確認信（Incentive）連到這兩頁。
+- 不給搜尋引擎收錄：兩頁都有 `<meta name="robots" content="noindex, nofollow">`、不放進 `sitemap.xml`；PDF 放在 `public/en/free/files/`，`robots.txt` 擋 `Disallow: /en/free/files/`。官網其他頁不要直接連 `/en/free/`（要經過 email 表單）。
+- PDF 原檔：`~/Desktop/CoreFit_上架素材/05_社群/英文_免費資源/`、`英文_重量卡住檢查表/`（HTML 原稿在各自的 `source/`）。重產 PDF 後要重新複製到 `public/en/free/files/`，檔名不變（確認信裡的連結指向下載頁，不直接指 PDF，但頁面上的檔案大小／頁數要一起更新）。
+
 ## 上架當天切換清單
 
 1. `config.ts`：`APP_STATUS` 改成 `'live'`（React 頁面會改顯示 App Store 徽章與下載按鈕、FAQ 第一題換成「可以下載了嗎？」、頁尾顯示 Apple 商標聲明；中文頁的「加 LINE 參加公測」按鈕會自動消失）。

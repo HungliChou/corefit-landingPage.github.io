@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="/ga.js" async></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070912">
+  <!--
+    Free resources download page (English, coaches). Linked from the Kit "Coach kit" form's
+    confirmation (incentive) email. Not indexed, not in sitemap.xml; the PDFs under /en/free/files/
+    are disallowed in robots.txt. Trainee version: /en/free/.
+    PDF sources: ~/Desktop/CoreFit_上架素材/05_社群/英文_免費資源 and 英文_重量卡住檢查表 — re-copy here after regenerating.
+  -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your free coach kit | CoreFit</title>
+  <meta name="description" content="Your free CoreFit Weekly Client Check-in Kit for personal trainers and small-group coaches, plus printable training resources for your clients.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070912;
+      --surface: #0E1220;
+      --surface-2: #151a2c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F6FB;
+      --text-2: #B4BBCC;
+      --text-3: #8A92A6;
+      --link: #8FB0FF;
+      --accent: #9C86FF;
+      --grad: linear-gradient(90deg, #2F6BFF, #7C4DFF);
+    }
+    * { box-sizing: border-box; }
+    html, body { background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--link); }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding-block: 28px 56px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .narrow { max-width: 640px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .hero { margin-top: 40px; max-width: 640px; }
+    .eyebrow { margin: 0; color: var(--link); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 10px 0 14px; font-size: clamp(30px, 7vw, 42px); line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
+    h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; color: var(--text-2); font-size: 17px; }
+    b, strong { color: var(--text); font-weight: 600; }
+
+    .files { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
+    .file {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+    }
+    .file .txt { flex: 1 1 320px; min-width: 0; }
+    .file .k { margin: 0; color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .file h2 { margin: 2px 0 4px; font-size: 19px; line-height: 1.3; }
+    .file p { margin: 0; color: var(--text-2); font-size: 15px; }
+    .file .meta { margin-top: 6px; color: var(--text-3); font-size: 13px; }
+    .file.start { border-color: rgba(124, 77, 255, 0.45); background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--surface); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 9999px;
+      background: var(--grad); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 10px 30px -12px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    section.block { margin-top: 56px; }
+    .block > h2 { margin: 0 0 6px; font-size: clamp(21px, 5vw, 26px); line-height: 1.3; text-wrap: balance; }
+    .block > p { margin: 0 0 10px; color: var(--text-2); }
+    ul.ticks { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    ul.ticks li { position: relative; padding-left: 28px; color: var(--text-2); }
+    ul.ticks li::before { content: "✓"; position: absolute; left: 4px; top: 0; color: var(--accent); font-weight: 800; }
+    .note { margin: 18px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; line-height: 1.6; }
+    footer { margin-top: 40px; color: var(--text-3); font-size: 14px; }
+    footer p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/en/"><img src="/logo-384.webp" alt="" width="32" height="32">CoreFit</a>
+
+    <section class="hero">
+      <p class="eyebrow">Thanks for subscribing, coach</p>
+      <h1>Your free <em>coach kit</em></h1>
+      <p class="lead">The Weekly Client Check-in Kit, plus four printable PDFs you can hand to clients. Save this page if you want to come back to them.</p>
+    </section>
+
+    <ul class="files">
+      <li class="file start">
+        <div class="txt">
+          <p class="k">Free kit for coaches</p>
+          <h2>The Weekly Client Check-in Kit</h2>
+          <p>A check-in form for your clients, a one-page review for your whole roster, and six ready-to-send messages. Fifteen minutes a week.</p>
+          <p class="meta">PDF · 5 pages · 1.3 MB</p>
+        </div>
+        <a class="btn" href="/en/free/files/Coach_Weekly_Client_Check-in_Kit.pdf" download>Download PDF</a>
+      </li>
+      <li class="file">
+        <div class="txt">
+          <p class="k">Free guide</p>
+          <h2>The Plateau Checklist</h2>
+          <p>12 things to check when your lifts stop moving, each with a why and a do this.</p>
+          <p class="meta">PDF · 5 pages · 1.2 MB</p>
+        </div>
+        <a class="btn" href="/en/free/files/Plateau_Checklist.pdf" download>Download PDF</a>
+      </li>
+      <li class="file">
+        <div class="txt">
+          <p class="k">Free training log</p>
+          <h2>The Double Progression Log</h2>
+          <p>One rule for every exercise: earn the reps, then earn the weight. 12 weeks, 3 or 4 days a week.</p>
+          <p class="meta">PDF · 15 pages · 1.6 MB</p>
+        </div>
+        <a class="btn" href="/en/free/files/Double_Progression_Log.pdf" download>Download PDF</a>
+      </li>
+      <li class="file">
+        <div class="txt">
+          <p class="k">Free cheat sheet</p>
+          <h2>The RPE and RIR Cheat Sheet</h2>
+          <p>Two simple numbers that tell you if a set was hard enough to count, and when it's time to add weight.</p>
+          <p class="meta">PDF · 2 pages · 1.2 MB</p>
+        </div>
+        <a class="btn" href="/en/free/files/RPE_RIR_Cheat_Sheet.pdf" download>Download PDF</a>
+      </li>
+      <li class="file">
+        <div class="txt">
+          <p class="k">Free plan</p>
+          <h2>The 8-Week Full-Body Starter Plan</h2>
+          <p>Two full-body workouts, three days a week, and one simple rule for getting stronger.</p>
+          <p class="meta">PDF · 6 pages · 1.3 MB</p>
+        </div>
+        <a class="btn" href="/en/free/files/8_Week_Full_Body_Starter_Plan.pdf" download>Download PDF</a>
+      </li>
+    </ul>
+
+    <section class="block narrow" aria-labelledby="next-title">
+      <h2 id="next-title">What we'll email you</h2>
+      <p>Only the things you signed up for:</p>
+      <ul class="ticks">
+        <li>When CoreFit is live on the App Store.</li>
+        <li>Big launches, like our Product Hunt day and Android.</li>
+      </ul>
+      <p class="note">Every email has an unsubscribe link at the bottom. You can also reply to any email or write to support@corefit-ai.com.</p>
+    </section>
+
+    <section class="block narrow" aria-labelledby="app-title">
+      <h2 id="app-title">Want the check-ins to run themselves?</h2>
+      <p>CoreFit Coach puts your students into teams, shows who's trained on a completion matrix and flags who needs a check-in. Students join on the free plan. <a href="/en/coach/">See CoreFit for coaches</a>.</p>
+    </section>
+
+    <footer class="narrow">
+      <p><a href="/en/">About CoreFit</a> · <a href="/en/privacy/">Privacy</a> · support@corefit-ai.com</p>
+    </footer>
+  </main>
+</body>
+</html>

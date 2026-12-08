@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+# Free resource PDFs are delivered through the email sign-up (pages /en/free/ are noindex).
+Disallow: /en/free/files/
 Sitemap: https://www.corefit-ai.com/sitemap.xml
