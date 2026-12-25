@@ -340,7 +340,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: '要付費才能用嗎？',
-          a: '不用。下載後就能免費記錄訓練、使用動作庫、看肌肉疲勞度和各項指標。想解鎖全部官方計畫、超級組、分享課表或帶學員，再升級 Pro 或教練版就好。AI 演進計畫除了新帳號{在新手引導中}免費的第 1 週，建立計畫、之後每週生成和微調都會使用 CorePoints；Pro 與教練版每月附點數，也可以在 App 內{單獨購買點數包。}',
+          a: '不用。下載後就能免費記錄訓練、使用動作庫、看肌肉疲勞度和各項指標。想解鎖全部官方計畫、{全部替換動作建議、}超級組、分享課表或帶學員，再升級 Pro 或教練版就好。AI 演進計畫除了新帳號{在新手引導中}免費的第 1 週，建立計畫、之後每週生成和微調都會使用 CorePoints；Pro 與教練版每月附點數，也可以在 App 內{單獨購買點數包。}',
         },
         {
           q: 'AI 演進計畫跟一般課表有什麼不一樣？',
@@ -364,7 +364,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: 'Pro 和教練版差在哪裡？',
-          a: 'Pro 解鎖全部官方計畫與課程、不限數量的計畫與模板、超級組，以及把課表分享給夥伴。教練版包含 Pro 的全部功能，再加上{學員管理}：可以邀請學員（對方接受後才能查看他的訓練紀錄），並直接把課表指派給學員；也能把學員分成團隊、{一次指派整份計畫，}再用{完成矩陣}和{團隊與學員分析}掌握每個人的進度。學員看不到團隊名單和你的私人備註；課表標題預設會帶隊名，{每次指派時都可以關掉。}內含 {10 個學員席位。}',
+          a: 'Pro 解鎖全部官方計畫與課程、不限數量的計畫與模板、{全部替換動作建議、}超級組，以及把課表分享給夥伴。教練版包含 Pro 的全部功能，再加上{學員管理}：可以邀請學員（對方接受後才能查看他的訓練紀錄），並直接把課表指派給學員；也能把學員分成團隊、{一次指派整份計畫，}再用{完成矩陣}和{團隊與學員分析}掌握每個人的進度，{套票與收款}也能記在一起。學員看不到團隊名單和你的私人備註；課表標題預設會帶隊名，{每次指派時都可以關掉。}內含 {10 個學員席位。}',
         },
         {
           q: '教練版的學員席位怎麼算？',
@@ -774,7 +774,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: 'Do I have to pay?',
-          a: 'No. You can log workouts, browse the exercise library, and see muscle fatigue and metrics for free. Upgrade to Pro or Coach when you want every official program, supersets, plan sharing, or student management. Beyond the free first week for new accounts, creating a plan, generating each new week, and tweaks in the AI\u00a0Evolving\u00a0Plan use CorePoints, which come monthly with Pro and Coach or as point packs in the app.',
+          a: 'No. You can log workouts, browse the exercise library, and see muscle fatigue and metrics for free. Upgrade to Pro or Coach when you want every official program, every swap suggestion, supersets, plan sharing, or student management. Beyond the free first week for new accounts, creating a plan, generating each new week, and tweaks in the AI\u00a0Evolving\u00a0Plan use CorePoints, which come monthly with Pro and Coach or as point packs in the app.',
         },
         {
           q: 'How is the AI\u00a0Evolving\u00a0Plan different from a regular program?',
@@ -798,7 +798,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: "What's the difference between Pro and Coach?",
-          a: 'Pro unlocks every official program and session, unlimited programs and templates, supersets, and sharing with friends. Coach includes everything in Pro plus student management: invite students, see their training once they accept, and assign programs to them. You can also group students into teams, assign a whole plan at once, and follow everyone\'s progress with the completion matrix and team and student analytics. Students never see your team rosters or private notes. Session titles show the team name by default, and you can turn that off each time you assign. Coach includes 10\u00a0student\u00a0seats.',
+          a: 'Pro unlocks every official program and session, unlimited programs and templates, every exercise swap suggestion, supersets, and sharing with friends. Coach includes everything in Pro plus student management: invite students, see their training once they accept, and assign programs to them. You can also group students into teams, assign a whole plan at once, and follow everyone\'s progress with the completion matrix and team and student analytics, and keep packages and payment records in one place. Students never see your team rosters or private notes. Session titles show the team name by default, and you can turn that off each time you assign. Coach includes 10\u00a0student\u00a0seats.',
         },
         {
           q: 'How do Coach student seats work?',
