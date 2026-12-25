@@ -641,8 +641,8 @@ button.icon-btn:hover { background: var(--surface-2); }
   }
 }
 
-/* 動作庫的白底 3D 示範影片框：整張縮在舞台淡出帶上方（舞台高 − 上緣 22px − 淡出 56px − 8px），
-   淡出漸層不會蓋到白底上 */
+/* 動作示範的 3D 畫面：整張縮在舞台淡出帶上方（舞台高 − 上緣 22px − 淡出 56px − 8px），
+   人物從頭到腳都看得到 */
 .feat__ui--demo {
   width: auto;
   height: calc(100% - 86px);
@@ -881,6 +881,8 @@ button.film-cover:focus-visible { outline-offset: -4px; }
 /* 1024–1279 左欄只有約 460px，兩欄會擠出單字斷行，改回單欄 */
 @media (min-width: 1024px) and (max-width: 1279px) { .coach-points { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1024px) { .coach-points { margin-inline: 0; } }
+/* 奇數個功能點：兩欄時最後一個跨滿整列，右邊不留空格 */
+@media (min-width: 640px) { .coach-point:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .coach-point { display: flex; gap: 14px; padding-block: 18px; border-top: 1px solid var(--line); text-align: left; }
 .coach-point__icon { width: 40px; height: 40px; flex: none; background: rgba(124, 77, 255, 0.16); color: #c7b6ff; }
 

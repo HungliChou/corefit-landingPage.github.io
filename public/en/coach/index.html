@@ -135,6 +135,8 @@
     .block > .sub { margin: 0; color: var(--text-2); }
 
     .features { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    /* 9 張卡：桌機固定 3 欄排成 3×3，最後一張不會落單 */
+    @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
     .feature img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 949; object-fit: cover; background: #e9e8f5; max-width: 100%; }
     .feature .txt { padding: 16px 18px 20px; }
@@ -181,7 +183,7 @@
       {"@type": "Question", "name": "Can students see other students or my notes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Students can't see team rosters or your private notes. Plan titles include the team name by default, and you can turn that off each time you assign."}},
       {"@type": "Question", "name": "When can I see a student's training logs?", "acceptedAnswer": {"@type": "Answer", "text": "Only after the student accepts your invite. Students can disconnect from a coach anytime."}},
       {"@type": "Question", "name": "Does it work on Android?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. CoreFit is iPhone only (iOS 15.6 or later)."}},
-      {"@type": "Question", "name": "Can I use Coach for my own training too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coach includes everything in Pro: all official programs and sessions, unlimited programs and templates, supersets, and 450 CorePoints a month for the AI Evolving Plan and Smart Fill."}}
+      {"@type": "Question", "name": "Can I use Coach for my own training too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coach includes everything in Pro: all official programs and sessions, unlimited programs and templates, every exercise swap suggestion, supersets, and 450 CorePoints a month for the AI Evolving Plan and Smart Fill."}}
     ]
   }
   </script>
@@ -269,6 +271,10 @@
           <img src="/coach/media/c8-en.webp" alt="Student page with Overview, Calendar, Assignments and Analytics tabs" width="720" height="949" loading="lazy">
           <div class="txt"><p class="k">Student page</p><h3>Each student at a glance</h3><p>Overview, calendar, assignments and analytics, including progress on any exercise, plus private notes only you can see.</p></div>
         </li>
+        <li class="feature">
+          <img src="/coach/media/c9-en.webp" alt="Packages and payment records: sessions left, expiry date, lesson history and earnings" width="720" height="949" loading="lazy">
+          <div class="txt"><p class="k">Packages &amp; payment records</p><h3>Sessions left and payments, tracked</h3><p>Keep each student's remaining sessions, expiry date and payments together, with costs and earnings worked out for you. Only you see the amounts. CoreFit keeps the records; it doesn't process payments.</p></div>
+        </li>
       </ul>
     </section>
 
@@ -310,7 +316,7 @@
       </details>
       <details>
         <summary>Can I use Coach for my own training too?</summary>
-        <p>Yes. Coach includes everything in Pro: all official programs and sessions, unlimited programs and templates, supersets, and 450 CorePoints a month for the AI Evolving Plan and Smart Fill.</p>
+        <p>Yes. Coach includes everything in Pro: all official programs and sessions, unlimited programs and templates, every exercise swap suggestion, supersets, and 450 CorePoints a month for the AI Evolving Plan and Smart Fill.</p>
       </details>
       <details>
         <summary>How much is it?</summary>

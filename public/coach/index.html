@@ -89,6 +89,8 @@
     .block > .sub { margin: 0; color: var(--text-2); }
 
     .features { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    /* 9 張卡：桌機固定 3 欄排成 3×3，最後一張不會落單 */
+    @media (min-width: 1000px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
     .feature img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 949; object-fit: cover; background: #e9e8f5; max-width: 100%; }
     .feature .txt { padding: 16px 18px 20px; }
@@ -135,7 +137,7 @@
       {"@type": "Question", "name": "學員看得到其他學員或我的備註嗎？", "acceptedAnswer": {"@type": "Answer", "text": "看不到。學員看不到團隊名單和你的私人備註。課表標題預設會帶隊名，每次指派時都可以關掉。"}},
       {"@type": "Question", "name": "我什麼時候看得到學員的訓練紀錄？", "acceptedAnswer": {"@type": "Answer", "text": "學員接受你的邀請之後才看得到；學員也可以隨時自行解除教練關係。"}},
       {"@type": "Question", "name": "學員用 Android 可以嗎？", "acceptedAnswer": {"@type": "Answer", "text": "目前只支援 iPhone（iOS 15.6 以上），還沒有 Android 版。"}},
-      {"@type": "Question", "name": "教練版自己練也能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。教練版包含 Pro 的全部功能：全部官方計畫與課程、不限數量的計畫與模板、超級組，每月 450 點 CorePoints 可以用 AI 演進計畫和智能填重。"}}
+      {"@type": "Question", "name": "教練版自己練也能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。教練版包含 Pro 的全部功能：全部官方計畫與課程、不限數量的計畫與模板、全部替換動作建議、超級組，每月 450 點 CorePoints 可以用 AI 演進計畫和智能填重。"}}
     ]
   }
   </script>
@@ -204,6 +206,10 @@
           <img src="/coach/media/c8-zh.webp" alt="學員頁：總覽、月曆、指派、分析四個分頁，完成率與平均 RPE" width="720" height="949" loading="lazy">
           <div class="txt"><p class="k">學員頁</p><h3>每位學員的狀況都掌握</h3><p>總覽、月曆、指派、分析四個分頁，任一動作的進步走勢都看得到，還有只有你看得到的私人備註。</p></div>
         </li>
+        <li class="feature">
+          <img src="/coach/media/c9-zh.webp" alt="套票與收款紀錄：剩餘堂數、到期日、扣堂紀錄與收支分析" width="720" height="949" loading="lazy">
+          <div class="txt"><p class="k">套票與收款紀錄</p><h3>剩幾堂、收了多少，不用再翻筆記</h3><p>每位學員的剩餘堂數、到期日和收款都記在一起，成本和收益自動算好。金額只有你看得到；CoreFit 只做紀錄，不經手金流。</p></div>
+        </li>
       </ul>
     </section>
 
@@ -246,7 +252,7 @@
       </details>
       <details>
         <summary>教練版自己練也能用嗎？</summary>
-        <p>可以。教練版包含 Pro 的全部功能：全部官方計畫與課程、不限數量的計畫與模板、超級組，每月 450 點 CorePoints 可以用 AI 演進計畫和智能填重。</p>
+        <p>可以。教練版包含 Pro 的全部功能：全部官方計畫與課程、不限數量的計畫與模板、全部替換動作建議、超級組，每月 450 點 CorePoints 可以用 AI 演進計畫和智能填重。</p>
       </details>
       <details>
         <summary>價格多少？</summary>

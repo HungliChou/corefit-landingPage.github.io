@@ -7,7 +7,7 @@ import Reveal from './Reveal';
 /**
  * 首頁的教練版區塊（#coach）：給「帶學員的教練」看的獨立一區，主按鈕連到教練版介紹頁。
  * 手機：標題 → 兩張 App 畫面 → 功能點 → 按鈕；桌機：左欄標題＋功能點＋按鈕、右欄畫面（排法同 Film）。
- * 功能點與畫面都來自 constants.tsx 的 coach，之後加「套票與收款」只改資料。
+ * 功能點與畫面都來自 constants.tsx 的 coach，增減功能只改資料。
  */
 const Coach: React.FC<{ content: ContentData }> = ({ content }) => {
   const { coach } = content;

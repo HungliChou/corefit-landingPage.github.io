@@ -17,8 +17,8 @@ interface StoryProps {
  */
 const UI_W = 400;
 const UI_H: Record<Lang, Record<UiShot, number>> = {
-  zh: { setup: 230, plan: 223, checkin: 278, smartfill: 315, logging: 315, fatigue: 342, demo: 232, metrics: 261, calendar: 206, matrix: 361 },
-  en: { setup: 230, plan: 223, checkin: 278, smartfill: 303, logging: 315, fatigue: 342, demo: 232, metrics: 261, calendar: 206, matrix: 361 },
+  zh: { setup: 230, plan: 223, checkin: 278, smartfill: 315, logging: 315, fatigue: 342, demo: 240, metrics: 261, calendar: 206, matrix: 361 },
+  en: { setup: 230, plan: 223, checkin: 278, smartfill: 303, logging: 315, fatigue: 342, demo: 240, metrics: 261, calendar: 206, matrix: 361 },
 };
 
 /** 卡片舞台光暈：前段藍、中段藍紫、後段紫（沿用原本章節的色彩節奏）。 */
@@ -55,7 +55,7 @@ const UiImage: React.FC<{ lang: Lang; name: UiShot; alt: string; className: stri
  * 卡片上方的 App 畫面：裁好的介面卡片從舞台上緣露出，下緣淡出到卡片底色。
  * 大卡（wide，≥1024 的 AI 教練）：舞台裡上下排兩張完整的介面——上方是計畫設定（計畫長度、每週訓練日），
  * 下方是計畫週期卡，兩張不重疊。
- * `demo`（白底 3D 示範影片框）整張縮在淡出帶上方，避免淡出漸層蓋在白底上變成一片灰。
+ * `demo`（3D 動作示範）整張縮在淡出帶上方，人物從頭到腳和下方的「左右拖曳可旋轉」都看得到。
  */
 const FeatureStage: React.FC<{ lang: Lang; chapter: Chapter; index: number; wide: boolean }> = ({
   lang,

@@ -23,16 +23,17 @@
 - Smart Fill: double progressive overload from your recent logs. Same weight and one more rep per set until every set reaches the top of the range, then one weight step heavier (2.5 kg / 5 lb) and back to the target reps. It steps back after repeated misses, eases off after a training break, and shows the reason for every number.
 - Workout logging: one tap per set, automatic rest timer, offline logging that syncs when you're back online, kg or lb, supersets (creating and editing requires Pro).
 - Muscle fatigue: front and back body maps of each muscle group's fatigue from the last 7 days, plus warm-ups and stretches for today's muscles.
-- Exercise library: more than 300 exercises with 3D demo animations and step-by-step cues; search by equipment or muscle.
+- 360° 3D exercise demos: 1,000+ exercises in interactive 3D you can rotate to any angle, with the working muscles lit up and step-by-step cues; search by equipment or muscle.
+- Exercise swap suggestions: when equipment is taken, CoreFit ranks similar exercises, explains how each one compares, and estimates a starting weight (Free shows the top 3; Pro shows them all).
 - Metrics and PRs: personal records, estimated 1RM trend, total volume, and weight-versus-reps charts per exercise; workout share cards; a training calendar.
-- Partners and Coach: share plans with friends (Pro); Coach adds students, teams, assigning a whole plan at once, a completion matrix, and team and student analytics.
+- Partners and Coach: share plans with friends (Pro); Coach adds students, teams, assigning a whole plan at once, a completion matrix, team and student analytics, and packages and payment records (sessions left, expiry dates, costs, and earnings; it keeps records and does not process payments).
 - Also: official programs and sessions, one-off AI programs, your own programs and templates, and training reminders.
 
 ## Pricing
 
-- Free: workout logging, rest timer, offline mode, 300+ exercises with demos, muscle fatigue, metrics and personal records, selected official programs and sessions, 1 saved program and 2 templates, and a free AI plan blueprint preview. New accounts get Week 1 of the AI plan free (once, during onboarding).
-- Pro: everything in Free, plus all official programs and sessions, unlimited programs and templates, creating and editing supersets, sharing plans with friends, and CorePoints reset to 300 every month (no rollover).
-- Coach: everything in Pro, plus inviting students (you see their training once they accept), assigning programs, teams, the completion matrix and analytics, 10 student seats included (seat packs of 10, 20, or 30 available as one-time purchases), and CorePoints reset to 450 every month (no rollover).
+- Free: workout logging, rest timer, offline mode, 1,000+ exercises in 360° 3D, muscle fatigue, metrics and personal records, the top 3 exercise swap suggestions, selected official programs and sessions, 1 saved program and 2 templates, and a free AI plan blueprint preview. New accounts get Week 1 of the AI plan free (once, during onboarding).
+- Pro: everything in Free, plus all official programs and sessions, unlimited programs and templates, every exercise swap suggestion, creating and editing supersets, sharing plans with friends, and CorePoints reset to 300 every month (no rollover).
+- Coach: everything in Pro, plus inviting students (you see their training once they accept), assigning programs, teams, the completion matrix and analytics, packages and payment records, 10 student seats included (seat packs of 10, 20, or 30 available as one-time purchases), and CorePoints reset to 450 every month (no rollover).
 - CorePoints power the AI features (building plans, generating next week, tweaks, and Smart Fill). Logging, timers, the exercise library, and plans you already have never use points. Point packs can be bought in the app and don't expire.
 - Pro and Coach are available monthly, quarterly, or yearly, and you can cancel anytime. Prices vary by region and are shown in the app. A free trial is available for eligible new subscribers (Apple determines eligibility).
 
@@ -48,7 +49,7 @@
 - [CoreFit website (繁體中文)](https://www.corefit-ai.com/): full feature list, plans, and FAQ in Traditional Chinese
 - [CoreFit website (English)](https://www.corefit-ai.com/en/): full feature list, plans, and FAQ in English
 - [FAQ (English)](https://www.corefit-ai.com/en/#faq)
-- [CoreFit for Coaches (English)](https://www.corefit-ai.com/en/coach/) / [教練版介紹 (繁體中文)](https://www.corefit-ai.com/coach/): teams, whole-plan assignments, the completion matrix, Student Status Monitor, analytics, and student seats
+- [CoreFit for Coaches (English)](https://www.corefit-ai.com/en/coach/) / [教練版介紹 (繁體中文)](https://www.corefit-ai.com/coach/): teams, whole-plan assignments, the completion matrix, Student Status Monitor, analytics, packages and payment records, and student seats
 - [Student joining guide (繁體中文)](https://www.corefit-ai.com/join/): for students whose coach invited them to CoreFit
 - [Privacy Policy](https://www.corefit-ai.com/en/privacy/) / [隱私權政策](https://www.corefit-ai.com/privacy/)
 - [Terms of Service](https://www.corefit-ai.com/en/terms/) / [服務條款](https://www.corefit-ai.com/terms/)

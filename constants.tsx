@@ -1,16 +1,18 @@
 import {
   Activity,
+  ArrowLeftRight,
   BarChart3,
   Bell,
   BookOpen,
   BrainCircuit,
-  CirclePlay,
   ClipboardList,
   LayoutGrid,
   ListChecks,
   Radar,
   RefreshCw,
+  Rotate3d,
   Sparkles,
+  Ticket,
   TrendingUp,
   UserPlus,
   Users,
@@ -139,13 +141,13 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           ui: ['demo'],
-          name: '動作庫',
-          icon: CirclePlay,
+          name: '360° 3D 動作示範',
+          icon: Rotate3d,
           lead: '動作做對，再來加重',
-          body: '超過 300 個動作，附 3D 示範動畫和{逐步要點。}',
-          bullets: ['依器材或部位搜尋，也能加上 YouTube 連結或{自己的筆記}'],
+          body: '1,000+ 個動作，每個都能{自己轉動 3D 人物，}{從任何角度看清細節，}{出力的肌肉會亮起來。}',
+          bullets: ['附逐步教學要點，{依器材或部位搜尋}', '也能加上 YouTube 連結或{自己的筆記}'],
           tags: ['free'],
-          alt: '動作庫：槓鈴背深蹲的 3D 示範動畫',
+          alt: '3D 動作示範：槓鈴背深蹲，出力的大腿與臀部肌肉發光標出',
         },
         {
           ui: ['metrics'],
@@ -153,7 +155,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           icon: TrendingUp,
           lead: '每個動作的進步，{都留下軌跡}',
           body: '每個動作都有自己的個人紀錄、預估 1RM 趨勢、總訓練量，以及{重量與次數}的圖表。',
-          bullets: ['練完產生分享圖卡，{要顯示哪些內容自己選}', '用日曆排課、標記休息日，{連續訓練一看就知道}'],
+          bullets: ['練完自動{和上次比較}，也能產生{分享圖卡}', '用日曆排課、標記休息日，{連續訓練一看就知道}'],
           tags: ['free'],
           alt: '動作指標：最大重量（1RM）走勢圖，標出最近一次的峰值',
         },
@@ -167,6 +169,12 @@ export const CONTENT: Record<Lang, ContentData> = {
       eyebrow: '更多功能',
       title: '其他好用的地方',
       items: [
+        {
+          icon: ArrowLeftRight,
+          title: '替換動作建議',
+          body: '器材被佔用時，App 依相似度{排出能換的動作，}{重量也先幫你估好。}免費版看前 3 個，{Pro 看全部。}',
+          tag: 'pro',
+        },
         {
           icon: BookOpen,
           title: '官方計畫與課程',
@@ -197,7 +205,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
       ],
     },
-    // 首頁教練版區塊。之後上線「套票與收款」時，在 items 加一筆、shots 換成對應畫面即可。
+    // 首頁教練版區塊。功能點與畫面都在這裡改。
     coach: {
       eyebrow: '教練版',
       title: '帶學員，{不用再一個一個追}',
@@ -223,13 +231,18 @@ export const CONTENT: Record<Lang, ContentData> = {
           title: '團隊與學員分析',
           body: '完成率、平均 RPE、訓練量、{訓練負荷，}{還有每個動作的進步走勢。}',
         },
+        {
+          icon: Ticket,
+          title: '套票與收款紀錄',
+          body: '每位學員剩幾堂、何時到期、{收了多少，}一個地方記好，{成本和收益也幫你算。}{只做紀錄，}{不經手金流。}',
+        },
       ],
       note: '學員用{免費版}就能收課表；{教練版內含 10 個學員席位。}',
       cta: { label: '看教練版介紹', href: '/coach/' },
       secondary: { label: '教練版方案', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-zh.webp', alt: '完成矩陣：每位學員每堂課的完成、未完成、請假、缺席' },
-        { src: '/coach/media/c5-zh.webp', alt: '團隊分析：完成率、平均 RPE、訓練量、每週完成率與訓練負荷圖' },
+        { src: '/coach/media/c9-zh.webp', alt: '套票與收款紀錄：剩餘堂數、到期日、扣堂紀錄與收支分析' },
       ],
       teaser: {
         title: '你是教練？',
@@ -265,8 +278,9 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: '下載就能開始',
           items: [
             '訓練紀錄、組間計時、離線記錄',
-            '300+ 動作庫與示範',
+            '1,000+ 個 360° 3D 動作示範',
             '肌肉疲勞度、各項指標與個人紀錄',
+            '替換動作建議（前 3 個）',
             '部分官方計畫與課程',
             '可存 1 個計畫、2 個模板',
             '免費預覽 AI 演進計畫藍圖',
@@ -278,6 +292,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: '免費版的所有功能，再加上：',
           items: [
             '全部官方計畫與課程',
+            '全部替換動作建議',
             '計畫與模板不限數量',
             '建立與編輯超級組',
             '把課表分享給一起練的夥伴',
@@ -293,6 +308,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             '直接把課表指派給學員',
             '把學員分成團隊，{整份計畫一次指派給全隊}',
             '完成矩陣、團隊與學員分析，{自動列出需要關心的學員}',
+            '套票與收款紀錄：剩餘堂數、到期日、{成本與收益}',
             '內含 10 個學員席位，{可加購席位包}',
             '每月重置為 450 點 CorePoints（{不累積}）',
           ],
@@ -556,13 +572,13 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           ui: ['demo'],
-          name: 'Exercise library',
-          icon: CirclePlay,
+          name: '360° 3D exercise demos',
+          icon: Rotate3d,
           lead: 'Get the form right, then add the weight',
-          body: 'More than 300 exercises with 3D demo animations and step-by-step cues.',
-          bullets: ['Search by equipment or muscle, and add YouTube links or your own notes'],
+          body: '1,000+ exercises in interactive 3D. Rotate each one to study it from any angle, and see the working muscles light up.',
+          bullets: ['Step-by-step cues, searchable by equipment or muscle', 'Add YouTube links or your own notes'],
           tags: ['free'],
-          alt: 'Exercise library: a 3D demo animation of the barbell back squat',
+          alt: '3D exercise demo: a barbell back squat with the working thigh and glute muscles glowing',
         },
         {
           ui: ['metrics'],
@@ -571,7 +587,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: 'Watch every lift move forward',
           body: 'Every exercise gets its own personal records, estimated 1RM trend, total volume, and a chart of weight against reps.',
           bullets: [
-            'Finish a workout and make a share card; you choose what it shows',
+            'See how each workout compares with last time, then make a share card',
             'Plan on a calendar, mark rest days, and keep your streak in view',
           ],
           tags: ['free'],
@@ -587,6 +603,12 @@ export const CONTENT: Record<Lang, ContentData> = {
       eyebrow: 'More features',
       title: 'The details that help',
       items: [
+        {
+          icon: ArrowLeftRight,
+          title: 'Exercise swap suggestions',
+          body: 'Equipment taken? CoreFit ranks similar exercises and estimates your starting weight. Free shows the top\u00a03; Pro shows them all.',
+          tag: 'pro',
+        },
         {
           icon: BookOpen,
           title: 'Official programs & sessions',
@@ -617,7 +639,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
       ],
     },
-    // Homepage Coach section. When packages and payments ship, add an item here and swap the shots.
+    // Homepage Coach section. Feature points and shots are edited here.
     coach: {
       eyebrow: 'For coaches',
       title: 'Stop chasing students one message at a\u00a0time',
@@ -643,13 +665,18 @@ export const CONTENT: Record<Lang, ContentData> = {
           title: 'Team and student analytics',
           body: 'Completion rate, average RPE, training volume, training load, and progress on any exercise.',
         },
+        {
+          icon: Ticket,
+          title: 'Packages and payment records',
+          body: "Track each student's sessions left, expiry date and payments, and see your costs and earnings. It keeps the records; it doesn't process payments.",
+        },
       ],
       note: 'Students join on the free plan. Coach includes 10\u00a0student\u00a0seats.',
       cta: { label: 'See CoreFit for Coaches', href: '/en/coach/' },
       secondary: { label: 'Coach pricing', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-en.webp', alt: "Completion matrix: each student's sessions marked completed, overdue, excused or absent" },
-        { src: '/coach/media/c5-en.webp', alt: 'Team analytics: completion, average RPE, volume, weekly completion and training load charts' },
+        { src: '/coach/media/c9-en.webp', alt: 'Packages and payment records: sessions left, expiry date, lesson history and earnings' },
       ],
       teaser: {
         title: 'Coaching students?',
@@ -691,8 +718,9 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: 'Everything you need to start',
           items: [
             'Workout logging, rest timer, and offline mode',
-            '300+ exercises with demos',
+            '1,000+ exercises in 360° 3D',
             'Muscle fatigue, exercise metrics, and personal records',
+            'Exercise swap suggestions (top\u00a03)',
             'Selected official programs and sessions',
             '1\u00a0saved program and 2\u00a0templates',
             'Free AI plan blueprint preview',
@@ -704,6 +732,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: 'Everything in Free, plus:',
           items: [
             'All official programs and sessions',
+            'Every exercise swap suggestion',
             'Unlimited programs and\u00a0templates',
             'Create and edit supersets',
             'Share plans with friends',
@@ -719,6 +748,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Assign programs to your students',
             'Group students into teams and assign a plan to the whole team at once',
             'Completion matrix, team and student analytics, and a list of students who need a check-in',
+            'Packages and payment records: sessions left, expiry dates, costs, and earnings',
             '10\u00a0student seats included, with extra seat packs available',
             'CorePoints reset to 450 every month (no rollover)',
           ],
