@@ -92,7 +92,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           icon: BrainCircuit,
           lead: '一份會跟著你調整的長期計畫',
           body: '設定目標、經驗、每週天數和{手邊器材}，AI 排出{ 8、12 或 16 週}的週期化計畫。之後每一週都先看你{練得如何，}{再排好下一週。}',
-          bullets: ['持續學習個人化：AI 依你每週的紀錄與回報，{不斷優化下一週}', '先免費預覽整段計畫藍圖，{看完再決定}'],
+          bullets: ['持續學習個人化：AI 依你每週的紀錄與回報，{不斷優化下一週}', '先免費預覽整段計畫藍圖，{看完再決定}', '一輪練完看成果，{再接著練下一輪}'],
           tags: ['points'],
           alt: '計畫週期卡：12 週計畫目前在第 3 週，顯示累積期與強化期的進度',
         },
@@ -144,7 +144,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           name: '360° 3D 動作示範',
           icon: Rotate3d,
           lead: '動作做對，再來加重',
-          body: '1,000+ 個動作，每個都能{自己轉動 3D 人物，}{從任何角度看清細節，}{出力的肌肉會亮起來。}',
+          body: '1,000+ 個動作，每個都能{自己轉動 3D 人物，}{360° 看清每個細節，}{出力的肌肉會亮起來。}',
           bullets: ['附逐步教學要點，{依器材或部位搜尋}', '也能加上 YouTube 連結或{自己的筆記}'],
           tags: ['free'],
           alt: '3D 動作示範：槓鈴背深蹲，出力的大腿與臀部肌肉發光標出',
@@ -242,7 +242,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       secondary: { label: '教練版方案', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-zh.webp', alt: '完成矩陣：每位學員每堂課的完成、未完成、請假、缺席' },
-        { src: '/coach/media/c9-zh.webp', alt: '套票與收款紀錄：剩餘堂數、到期日、扣堂紀錄與收支分析' },
+        { src: '/coach/media/c9-zh.webp', alt: '套票與收款紀錄：剩餘堂數、到期日、金額與收款狀態，以及收益、收入與成本' },
       ],
       teaser: {
         title: '你是教練？',
@@ -520,6 +520,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           bullets: [
             'Continuously personalized: AI keeps refining each new week from your logs and\u00a0check\u2011ins',
             'Preview the full plan blueprint for free before you commit',
+            'Finish a round, see your results, then continue into the next one',
           ],
           tags: ['points'],
           alt: 'Plan overview: week 3 of a 12-week plan with its accumulation and intensification blocks',
@@ -575,7 +576,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           name: '360° 3D exercise demos',
           icon: Rotate3d,
           lead: 'Get the form right, then add the weight',
-          body: '1,000+ exercises in interactive 3D. Rotate each one to study it from any angle, and see the working muscles light up.',
+          body: '1,000+ exercises in interactive 3D. Rotate each one a full 360° to study it from every side, and see the working muscles light up.',
           bullets: ['Step-by-step cues, searchable by equipment or muscle', 'Add YouTube links or your own notes'],
           tags: ['free'],
           alt: '3D exercise demo: a barbell back squat with the working thigh and glute muscles glowing',
@@ -668,7 +669,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         {
           icon: Ticket,
           title: 'Packages and payment records',
-          body: "Track each student's sessions left, expiry date and payments, and see your costs and earnings. It keeps the records; it doesn't process payments.",
+          body: "Track each student's sessions left, expiry date and payments, and see your costs and profit. It keeps the records; it doesn't process payments.",
         },
       ],
       note: 'Students join on the free plan. Coach includes 10\u00a0student\u00a0seats.',
@@ -676,7 +677,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       secondary: { label: 'Coach pricing', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-en.webp', alt: "Completion matrix: each student's sessions marked completed, overdue, excused or absent" },
-        { src: '/coach/media/c9-en.webp', alt: 'Packages and payment records: sessions left, expiry date, lesson history and earnings' },
+        { src: '/coach/media/c9-en.webp', alt: 'Packages and payment records: sessions left, expiry date, price and payment status, plus profit, revenue and cost' },
       ],
       teaser: {
         title: 'Coaching students?',
@@ -748,7 +749,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Assign programs to your students',
             'Group students into teams and assign a plan to the whole team at once',
             'Completion matrix, team and student analytics, and a list of students who need a check-in',
-            'Packages and payment records: sessions left, expiry dates, costs, and earnings',
+            'Packages and payment records: sessions left, expiry dates, costs, and profit',
             '10\u00a0student seats included, with extra seat packs available',
             'CorePoints reset to 450 every month (no rollover)',
           ],
@@ -798,7 +799,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: "What's the difference between Pro and Coach?",
-          a: 'Pro unlocks every official program and session, unlimited programs and templates, every exercise swap suggestion, supersets, and sharing with friends. Coach includes everything in Pro plus student management: invite students, see their training once they accept, and assign programs to them. You can also group students into teams, assign a whole plan at once, and follow everyone\'s progress with the completion matrix and team and student analytics, and keep packages and payment records in one place. Students never see your team rosters or private notes. Session titles show the team name by default, and you can turn that off each time you assign. Coach includes 10\u00a0student\u00a0seats.',
+          a: 'Pro unlocks every official program and session, unlimited programs and templates, every exercise swap suggestion, supersets, and sharing with friends. Coach includes everything in Pro plus student management: invite students, see their training once they accept, and assign programs to them. You can also group students into teams, assign a whole plan at once, and follow everyone\'s progress with the completion matrix and team and student analytics. Packages and payment records stay in one place too. Students never see your team rosters or private notes. Session titles show the team name by default, and you can turn that off each time you assign. Coach includes 10\u00a0student\u00a0seats.',
         },
         {
           q: 'How do Coach student seats work?',

@@ -18,15 +18,15 @@
 
 ## Core features
 
-- Specialized AI coach: a periodized plan of 8, 12, or 16 weeks; preview the full plan blueprint for free before you commit. Deload weeks are scheduled by plan length, and missing 3 or more weeks starts the plan with a re-entry week.
+- Specialized AI coach: a periodized plan of 8, 12, or 16 weeks; preview the full plan blueprint for free before you commit. When a round ends, you see your results and can continue into the next one. Deload weeks are scheduled by plan length, and missing 3 or more weeks starts the plan with a re-entry week.
 - Weekly adjustment: report sleep, soreness, pain, and equipment; exercises that load a painful area are swapped for gentler ones or left out.
 - Smart Fill: double progressive overload from your recent logs. Same weight and one more rep per set until every set reaches the top of the range, then one weight step heavier (2.5 kg / 5 lb) and back to the target reps. It steps back after repeated misses, eases off after a training break, and shows the reason for every number.
 - Workout logging: one tap per set, automatic rest timer, offline logging that syncs when you're back online, kg or lb, supersets (creating and editing requires Pro).
 - Muscle fatigue: front and back body maps of each muscle group's fatigue from the last 7 days, plus warm-ups and stretches for today's muscles.
-- 360° 3D exercise demos: 1,000+ exercises in interactive 3D you can rotate to any angle, with the working muscles lit up and step-by-step cues; search by equipment or muscle.
+- 360° 3D exercise demos: 1,000+ exercises in interactive 3D you can rotate a full 360°, with the working muscles lit up and step-by-step cues; search by equipment or muscle.
 - Exercise swap suggestions: when equipment is taken, CoreFit ranks similar exercises, explains how each one compares, and estimates a starting weight (Free shows the top 3; Pro shows them all).
 - Metrics and PRs: personal records, estimated 1RM trend, total volume, and weight-versus-reps charts per exercise; workout share cards; a training calendar.
-- Partners and Coach: share plans with friends (Pro); Coach adds students, teams, assigning a whole plan at once, a completion matrix, team and student analytics, and packages and payment records (sessions left, expiry dates, costs, and earnings; it keeps records and does not process payments).
+- Partners and Coach: share plans with friends (Pro); Coach adds students, teams, assigning a whole plan at once, a completion matrix, team and student analytics, and packages and payment records (sessions left, expiry dates, costs, and profit; it keeps records and does not process payments).
 - Also: official programs and sessions, one-off AI programs, your own programs and templates, and training reminders.
 
 ## Pricing
