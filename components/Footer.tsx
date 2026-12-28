@@ -3,7 +3,7 @@ import { IS_LIVE, SOCIAL_LINKS } from '../config';
 import type { SocialId } from '../config';
 import type { ContentData, Lang } from '../types';
 import CjkText from './CjkText';
-import CoreFitLogo from './CoreFitLogo';
+import { CoreFitMark } from './CoreFitLogo';
 import { AtSign, MessageCircle, Youtube } from 'lucide-react';
 
 // 頁尾社群連結用「小圖示＋平台名稱」的膠囊：Threads、LINE 在 lucide 沒有品牌圖示，只放圖示認不出來，所以一律附上文字。
@@ -27,7 +27,7 @@ const Footer: React.FC<{ content: ContentData; lang: Lang; inert?: boolean }> = 
         >
           <div>
             <div className="flex items-center gap-2.5">
-              <CoreFitLogo size={28} className="h-7 w-7" />
+              <CoreFitMark />
               <span className="text-[20px] font-extrabold tracking-[-0.01em] text-ink" style={{ fontFamily: '"Mona Sans", system-ui, sans-serif' }}>
                 {brand}
               </span>

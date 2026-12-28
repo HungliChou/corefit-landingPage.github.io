@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { APP_STORE_URL, BETA_LINE_URL, IS_LIVE } from '../config';
 import type { ContentData } from '../types';
-import CoreFitLogo from './CoreFitLogo';
+import { CoreFitMark } from './CoreFitLogo';
 
 interface NavbarProps {
   content: ContentData;
@@ -112,7 +112,7 @@ const Navbar: React.FC<NavbarProps> = ({ content, menuOpen, setMenuOpen }) => {
           onClick={() => setMenuOpen(false)}
           className="-ml-1 flex items-center gap-2.5 rounded-lg px-1 py-1"
         >
-          <CoreFitLogo size={28} className="h-7 w-7" />
+          <CoreFitMark />
           <span className="text-[20px] font-extrabold tracking-[-0.01em] text-ink" style={{ fontFamily: '"Mona Sans", system-ui, sans-serif' }}>
             {brand}
           </span>
