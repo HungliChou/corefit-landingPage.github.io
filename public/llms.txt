@@ -31,7 +31,7 @@
 
 ## Pricing
 
-- Free: workout logging, rest timer, offline mode, 1,000+ exercises in 360° 3D, muscle fatigue, metrics and personal records, the top 3 exercise swap suggestions, selected official programs and sessions, 1 saved program and 2 templates, and a free AI plan blueprint preview. New accounts get Week 1 of the AI plan free (once, during onboarding).
+- Free: workout logging, rest timer, offline mode, 1,000+ exercises in 360° 3D, muscle fatigue, metrics and personal records, the top 3 exercise swap suggestions, selected official programs and sessions, 1 saved program and 2 templates, and a free AI plan blueprint preview. New accounts get Weeks 1 and 2 of the AI plan free (once, with the plan created during onboarding).
 - Pro: everything in Free, plus all official programs and sessions, unlimited programs and templates, every exercise swap suggestion, creating and editing supersets, sharing plans with friends, and CorePoints reset to 300 every month (no rollover).
 - Coach: everything in Pro, plus inviting students (you see their training once they accept), assigning programs, teams, the completion matrix and analytics, packages and payment records, 10 student seats included (seat packs of 10, 20, or 30 available as one-time purchases), and CorePoints reset to 450 every month (no rollover).
 - CorePoints power the AI features (building plans, generating next week, tweaks, and Smart Fill). Logging, timers, the exercise library, and plans you already have never use points. Point packs can be bought in the app and don't expire.

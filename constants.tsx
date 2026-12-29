@@ -261,7 +261,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         { title: '照著練，一鍵記錄', body: '智能填重先算好重量，{做完一組按一下}，{休息自動倒數。}' },
         { title: '每週回報，下週更貼近你', body: '回報睡眠、痠痛和哪裡會痛，AI 教練依{這週的紀錄}{排好下一週。}' },
       ],
-      note: '新帳號透過新手引導生成第 1 週課表，首次免費（每個帳號一次）。',
+      note: '新帳號在新手引導中建立計畫，{第 1、2 週課表免費}{（每個帳號一次）。}',
     },
     film: {
       eyebrow: '影片',
@@ -284,7 +284,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             '部分官方計畫與課程',
             '可存 1 個計畫、2 個模板',
             '免費預覽 AI 演進計畫藍圖',
-            '新帳號在新手引導中生成的第 1 週課表免費{（每個帳號一次）}',
+            '新帳號在新手引導中建立計畫，{第 1、2 週課表免費}{（每個帳號一次）}',
           ],
         },
         {
@@ -340,7 +340,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: '要付費才能用嗎？',
-          a: '不用。下載後就能免費記錄訓練、使用動作庫、看肌肉疲勞度和各項指標。想解鎖全部官方計畫、{全部替換動作建議、}超級組、分享課表或帶學員，再升級 Pro 或教練版就好。AI 演進計畫除了新帳號{在新手引導中}免費的第 1 週，建立計畫、之後每週生成和微調都會使用 CorePoints；Pro 與教練版每月附點數，也可以在 App 內{單獨購買點數包。}',
+          a: '不用。下載後就能免費記錄訓練、使用動作庫、看肌肉疲勞度和各項指標。想解鎖全部官方計畫、{全部替換動作建議、}超級組、分享課表或帶學員，再升級 Pro 或教練版就好。新帳號{在新手引導中}建立的 AI 演進計畫，{第 1、2 週免費；}{除此之外，}建立計畫、每週生成和微調都會使用 CorePoints。Pro 與教練版每月附點數，也可以在 App 內{單獨購買點數包。}',
         },
         {
           q: 'AI 演進計畫跟一般課表有什麼不一樣？',
@@ -702,7 +702,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           body: "Share how you slept, what's sore, and anything that hurts. Your AI coach builds next week from this week's training.",
         },
       ],
-      note: 'Week 1 is free for new accounts: generate it during onboarding (once per account).',
+      note: 'Weeks 1 and 2 are free for new accounts: create your plan during onboarding (once per account).',
     },
     film: {
       eyebrow: 'Video',
@@ -725,7 +725,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Selected official programs and sessions',
             '1\u00a0saved program and 2\u00a0templates',
             'Free AI plan blueprint preview',
-            'Week 1 free for new accounts (once, during onboarding)',
+            'Weeks 1 and 2 free for new accounts (once, with the plan created during onboarding)',
           ],
         },
         {
@@ -775,7 +775,7 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           q: 'Do I have to pay?',
-          a: 'No. You can log workouts, browse the exercise library, and see muscle fatigue and metrics for free. Upgrade to Pro or Coach when you want every official program, every swap suggestion, supersets, plan sharing, or student management. Beyond the free first week for new accounts, creating a plan, generating each new week, and tweaks in the AI\u00a0Evolving\u00a0Plan use CorePoints, which come monthly with Pro and Coach or as point packs in the app.',
+          a: 'No. You can log workouts, browse the exercise library, and see muscle fatigue and metrics for free. Upgrade to Pro or Coach when you want every official program, every swap suggestion, supersets, plan sharing, or student management. Beyond the free first two weeks for new accounts, creating a plan, generating each new week, and tweaks in the AI\u00a0Evolving\u00a0Plan use CorePoints, which come monthly with Pro and Coach or as point packs in the app.',
         },
         {
           q: 'How is the AI\u00a0Evolving\u00a0Plan different from a regular program?',
