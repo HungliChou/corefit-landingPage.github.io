@@ -11,11 +11,9 @@ export interface InlineLink {
 }
 
 /** 功能卡片用的 App 介面裁圖（public/media/ui-{zh,en}-<name>.webp）。 */
-export type UiShot = 'plan' | 'setup' | 'checkin' | 'smartfill' | 'logging' | 'fatigue' | 'swap' | 'demo' | 'metrics' | 'calendar' | 'matrix';
+export type UiShot = 'plan' | 'setup' | 'checkin' | 'smartfill' | 'logging' | 'fatigue' | 'swap' | 'metrics' | 'calendar' | 'matrix';
 
 export interface Chapter {
-  /** 有值時舞台改放循環影片（public/media/<video>.mp4 與 <video>-poster.webp），不用 ui 圖。 */
-  video?: string;
   /** 卡片配圖：第一張是主圖；第二張只在桌機大卡上疊在主圖後方。 */
   ui: [UiShot] | [UiShot, UiShot];
   /** 功能名稱，卡片的主標題（h3），例如「智能填重」。 */
@@ -27,6 +25,16 @@ export interface Chapter {
   body: string;
   bullets: string[];
   tags: PlanTag[];
+  alt: string;
+}
+
+/** 動作示範區塊可切換的影片（public/media/demo-<id>-{zh,en}.mp4 與 -poster.webp；按鈕縮圖 demo-<id>-thumb.webp）。 */
+export interface DemoClip {
+  id: 'squat' | 'bench' | 'deadlift' | 'pullup' | 'pushup' | 'press';
+  /** 舞台下緣顯示的完整動作名稱（和 App 裡一致）。 */
+  name: string;
+  /** 縮圖按鈕上的短名稱。 */
+  short: string;
   alt: string;
 }
 
@@ -112,6 +120,24 @@ export interface ContentData {
     cta: string;
     /** 首屏說明列：每個 item 是不換行的一組；只在 item 之間（分隔符號後）換行。 */
     meta: { sep: string; gap: string; items: TextPart[][] };
+  };
+  /** 首屏正下方的「動作示範」大區塊（#demos）。 */
+  demos: {
+    eyebrow: string;
+    /** 標題上方的大數字，和 title 連成一句。 */
+    count: string;
+    title: string;
+    sub: string;
+    clips: DemoClip[];
+    pickerLabel: string;
+    legend: { main: string; assist: string };
+    pointsTitle: string;
+    points: { icon: LucideIcon; title: string; body: string }[];
+    partsTitle: string;
+    /** 各部位動作數，無條件捨去到十位；來源見 README「動作數量」。 */
+    parts: { label: string; count: string }[];
+    /** JSON-LD featureList 用的一句話。 */
+    summary: string;
   };
   features: {
     eyebrow: string;

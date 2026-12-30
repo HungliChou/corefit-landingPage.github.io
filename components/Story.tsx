@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Users } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { useMediaQuery, usePrefersReducedMotion } from '../hooks';
 import type { Chapter, ContentData, Lang, UiShot } from '../types';
 import CjkText from './CjkText';
-import { canAutoplay } from './LoopVideo';
 import PlanBadge from './PlanBadge';
 import Reveal from './Reveal';
 
@@ -18,8 +17,8 @@ interface StoryProps {
  */
 const UI_W = 400;
 const UI_H: Record<Lang, Record<UiShot, number>> = {
-  zh: { setup: 241, plan: 233, checkin: 289, smartfill: 351, logging: 272, fatigue: 306, swap: 360, demo: 271, metrics: 305, calendar: 206, matrix: 361 },
-  en: { setup: 241, plan: 233, checkin: 289, smartfill: 351, logging: 272, fatigue: 306, swap: 360, demo: 271, metrics: 305, calendar: 206, matrix: 361 },
+  zh: { setup: 241, plan: 233, checkin: 289, smartfill: 351, logging: 272, fatigue: 306, swap: 360, metrics: 305, calendar: 206, matrix: 361 },
+  en: { setup: 241, plan: 233, checkin: 289, smartfill: 351, logging: 272, fatigue: 306, swap: 360, metrics: 305, calendar: 206, matrix: 361 },
 };
 
 const UiImage: React.FC<{ lang: Lang; name: UiShot; alt: string; className: string; sizes: string }> = ({
@@ -46,91 +45,16 @@ const UiImage: React.FC<{ lang: Lang; name: UiShot; alt: string; className: stri
 };
 
 /**
- * 舞台裡的循環影片（3D 動作示範）：靜音，進入畫面才載入並播放，離開畫面就暫停。
- * 使用者關閉動態效果、省流量或慢速網路時只顯示封面，按播放鈕才播。
- */
-const StageVideo: React.FC<{ name: string; alt: string; labels: { play: string; pause: string } }> = ({ name, alt, labels }) => {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const wanted = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // React 不會輸出 muted 屬性，iOS 要有這個屬性才允許自動播放
-    el.muted = true;
-    el.setAttribute('muted', '');
-    wanted.current = canAutoplay();
-    if (!('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) el.pause();
-        else if (wanted.current) el.play().catch(() => undefined);
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const toggle = () => {
-    const el = ref.current;
-    if (!el) return;
-    wanted.current = el.paused;
-    if (el.paused) el.play().catch(() => undefined);
-    else el.pause();
-  };
-
-  return (
-    <>
-      <video
-        ref={ref}
-        className="feat__video"
-        src={`/media/${name}.mp4`}
-        poster={`/media/${name}-poster.webp`}
-        width={960}
-        height={576}
-        muted
-        loop
-        playsInline
-        preload="none"
-        role="img"
-        aria-label={alt}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
-      <button type="button" className="feat__toggle" aria-label={playing ? labels.pause : labels.play} onClick={toggle}>
-        {playing ? (
-          <Pause size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-        ) : (
-          <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-        )}
-      </button>
-    </>
-  );
-};
-
-/**
  * 卡片上方的 App 畫面：裁好的介面卡片從舞台上緣露出，下緣淡出到卡片底色。
  * 大卡（wide，≥1024 的 AI 教練）：舞台裡上下排兩張完整的介面——上方是計畫設定（計畫長度、每週訓練日），
  * 下方是計畫週期卡，兩張不重疊。
- * 有 video 的卡片（3D 動作示範）改放鋪滿舞台的循環影片。
  */
-const FeatureStage: React.FC<{ lang: Lang; content: ContentData; chapter: Chapter; index: number; wide: boolean }> = ({
+const FeatureStage: React.FC<{ lang: Lang; chapter: Chapter; wide: boolean }> = ({
   lang,
-  content,
   chapter,
-  index,
   wide,
 }) => {
   const [main, back] = chapter.ui;
-  if (chapter.video) {
-    return (
-      <div className="feat__stage">
-        <StageVideo name={chapter.video} alt={chapter.alt} labels={content.a11y} />
-      </div>
-    );
-  }
   return (
     <div className="feat__stage">
       {wide && back && (
@@ -241,7 +165,7 @@ const FeatureGrid: React.FC<StoryProps> = ({ content, lang }) => {
             delay={wide ? 0 : ((i - 1) % 3) * 0.05}
             className={`feat ${wide ? 'feat--wide' : ''}`}
           >
-            <FeatureStage lang={lang} content={content} chapter={chapter} index={i} wide={wide} />
+            <FeatureStage lang={lang} chapter={chapter} wide={wide} />
             <FeatureText chapter={chapter} content={content} wide={wide} />
           </Reveal>
         );
@@ -314,9 +238,9 @@ const FeatureRail: React.FC<StoryProps> = ({ content, lang }) => {
   return (
     <div className="mt-8 md:mt-10">
       <ol ref={railRef} className="feat-rail" tabIndex={0} aria-label={features.listLabel}>
-        {chapters.map((chapter, i) => (
+        {chapters.map((chapter) => (
           <li key={chapter.name} className="feat">
-            <FeatureStage lang={lang} content={content} chapter={chapter} index={i} wide={false} />
+            <FeatureStage lang={lang} chapter={chapter} wide={false} />
             <FeatureText chapter={chapter} content={content} wide={false} />
           </li>
         ))}

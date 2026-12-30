@@ -13,7 +13,7 @@ interface StoreCtaProps {
   beta?: ContentData['beta'];
   /** 上架前收 email 的表單（英文頁）；有值時取代原本的站內主按鈕。 */
   notify?: ContentData['notify'];
-  /** Hero：「看看有哪些功能」→ #features；收尾：「看介紹影片」→ #film。 */
+  /** Hero：「看看有哪些功能」→ #demos（功能從動作示範開始）；收尾：「看介紹影片」→ #film。 */
   secondary?: { label: string; href: string };
 }
 

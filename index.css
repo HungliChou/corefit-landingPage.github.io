@@ -435,6 +435,134 @@ button.icon-btn:hover { background: var(--surface-2); }
   flex: none;
 }
 
+/* ---------- 動作示範（#demos） ---------- */
+
+.section--demos { padding-bottom: 0; }
+.demos__count {
+  display: block;
+  font-family: "Mona Sans", system-ui, sans-serif;
+  font-size: clamp(5rem, 2.6rem + 10.5vw, 11rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+.demos__panel {
+  display: grid;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.demos__show { min-width: 0; display: flex; flex-direction: column; }
+/* 影片底色和舞台相同，人物在畫面中央偏上。
+   影片超過 5 秒會自動播放，所以右上角一定要有暫停鈕（WCAG 2.2.2）。 */
+.demos__stage {
+  position: relative;
+  flex: 1 0 auto; /* 右欄文字較高時，舞台跟著長高，左下不留空 */
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(26, 117, 255, 0.16), transparent 72%),
+    linear-gradient(180deg, #1B1B1E, var(--surface));
+}
+.demos__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demos__toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: var(--text-2);
+}
+.demos__toggle::before { content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: inherit; background: rgba(12, 12, 14, 0.7); border: 1px solid var(--line-strong); }
+.demos__toggle { isolation: isolate; }
+.demos__toggle:hover { color: var(--text); }
+.demos__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 4px 16px 14px; }
+.demos__caption { font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--text); }
+.demos__legend { display: flex; gap: 12px; font-size: 12px; line-height: 21px; color: var(--text-2); }
+.demos__legend i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 9999px; }
+.demos__legend .is-main { background: #FF3B30; }
+.demos__legend .is-assist { background: #3D6BFF; }
+.demos__picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.demos__picker button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-bottom: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-2);
+  background: #1B1B1E;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, color 0.2s;
+}
+.demos__picker button:hover { color: var(--text); border-color: var(--line-strong); }
+.demos__picker button[aria-pressed="true"] { color: var(--text); border-color: var(--blue); }
+.demos__picker button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 11px; box-shadow: inset 0 0 0 1.5px var(--blue); }
+.demos__picker img { display: block; width: 100%; height: auto; }
+.demos__info { padding: 24px 20px 26px; border-top: 1px solid var(--line); }
+.demos__info .plan-badge { flex: none; margin-top: 4px; }
+.demos__info-title { font-size: 23px; font-weight: 800; line-height: 1.3; color: var(--text); }
+.demos__points { margin-top: 20px; display: grid; gap: 20px; }
+.demos__points li { display: flex; gap: 14px; }
+.demos__points .feat__icon { flex: none; }
+.demos__points h4 { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--text); }
+.demos__points p { margin-top: 3px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.demos__parts-title { text-align: center; font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--text); }
+.demos__parts { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 20px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.demos__parts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; padding: 16px 6px 14px; background: #000; text-align: center; }
+.demos__parts dd { font-family: "Mona Sans", system-ui, sans-serif; font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+.demos__parts dt { margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+
+/* 動作牆：兩排縮圖往相反方向慢慢平移，只跟著捲動走；不支援的瀏覽器就是靜態的兩排。 */
+.demos__wall {
+  margin-top: 40px;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.demos__wall img { height: 96px; width: auto; max-width: none; justify-self: start; margin-left: -40px; }
+.demos__wall img + img { margin-left: -300px; }
+
+@media (min-width: 768px) {
+  .demos__wall img { height: 132px; }
+  .demos__parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .demos__bar { padding: 4px 22px 18px; }
+  .demos__caption { font-size: 20px; }
+  .demos__legend { font-size: 13px; }
+  .demos__picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .demos__points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .demos__info { padding: 28px; }
+}
+@media (min-width: 1024px) {
+  .demos__panel { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); }
+  .demos__info { border-top: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
+  .demos__points { grid-template-columns: 1fr; gap: 22px; margin-top: 24px; }
+  .demos__parts { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .demos__info { padding: 32px 36px; }
+  .demos__info-title { font-size: 27px; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .demos__wall { view-timeline: --demo-wall block; }
+    .demos__wall img { animation: demo-wall linear both; animation-timeline: --demo-wall; }
+    .demos__wall img + img { animation-direction: reverse; }
+    @keyframes demo-wall { from { transform: none; } to { transform: translateX(-320px); } }
+  }
+}
+
 /* ---------- Features（App 介面卡片） ---------- */
 
 /* ≥1024：三欄 bento，第一張大卡橫跨兩欄 */
@@ -625,25 +753,6 @@ button.icon-btn:hover { background: var(--surface-2); }
     mask-image: linear-gradient(180deg, #000 calc(100% - 20px), transparent);
   }
 }
-
-/* 動作示範：3D 人物轉一圈的循環影片，鋪滿整個舞台（影片底色和舞台相同，人物已避開下緣淡出帶）。
-   影片超過 5 秒會自動播放，所以右上角一定要有暫停鈕（WCAG 2.2.2）。 */
-.feat__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feat__toggle {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 9999px;
-  color: var(--text-2);
-}
-.feat__toggle::before { content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: inherit; background: rgba(12, 12, 14, 0.7); border: 1px solid var(--line-strong); }
-.feat__toggle:hover { color: var(--text); }
 
 /* <1024：橫向滑動列 */
 .feat-rail {

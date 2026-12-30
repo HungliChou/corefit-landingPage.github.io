@@ -8,6 +8,7 @@ import SkipLink from './components/SkipLink';
 import Coach from './components/Coach';
 import Navbar, { LANG_POS_KEY, LANG_PROBE } from './components/Navbar';
 import Hero from './components/Hero';
+import Demos from './components/Demos';
 import Story from './components/Story';
 import MoreFeatures from './components/MoreFeatures';
 import HowItWorks from './components/HowItWorks';
@@ -105,6 +106,7 @@ const App: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
         <Navbar content={content} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         <main id="main" tabIndex={-1} inert={menuOpen} className="outline-none">
           <Hero content={content} lang={lang} />
+          <Demos content={content} lang={lang} />
           <Story content={content} lang={lang} />
           <MoreFeatures content={content} />
           <HowItWorks content={content} />

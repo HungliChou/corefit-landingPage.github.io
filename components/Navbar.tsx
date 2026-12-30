@@ -18,7 +18,7 @@ interface NavbarProps {
  */
 export const LANG_POS_KEY = 'cf-lang-pos';
 export const LANG_PROBE = 0.35;
-const SECTION_IDS = ['top', 'features', 'more', 'how', 'film', 'coach', 'plans', 'faq', 'download'];
+const SECTION_IDS = ['top', 'demos', 'features', 'more', 'how', 'film', 'coach', 'plans', 'faq', 'download'];
 
 function switchLanguage(e: React.MouseEvent<HTMLAnchorElement>) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

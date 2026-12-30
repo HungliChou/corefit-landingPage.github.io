@@ -77,7 +77,7 @@ export function buildStructuredData(lang: Lang): Record<string, unknown> {
     url: page.url,
     image: `${SITE_ORIGIN}/media/logo-512.png?v=2`,
     publisher: { '@id': ORG_ID },
-    featureList: content.features.chapters.map((c) => `${plainText(c.name)}${lang === 'zh' ? '：' : ': '}${plainText(c.lead)}`),
+    featureList: [content.demos.summary, ...content.features.chapters.map((c) => `${plainText(c.name)}${lang === 'zh' ? '：' : ': '}${plainText(c.lead)}`)],
     offers: {
       '@type': 'Offer',
       price: '0',
