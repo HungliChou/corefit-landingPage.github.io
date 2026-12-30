@@ -49,7 +49,7 @@ export function buildStructuredData(lang: Lang): Record<string, unknown> {
     '@id': ORG_ID,
     name: content.brand,
     url: `${SITE_ORIGIN}/`,
-    logo: `${SITE_ORIGIN}/media/logo-512.png`,
+    logo: `${SITE_ORIGIN}/media/logo-512.png?v=2`,
     email: supportEmail,
     sameAs: organizationSameAs(),
   };
@@ -75,7 +75,7 @@ export function buildStructuredData(lang: Lang): Record<string, unknown> {
     inLanguage: [PAGE.zh.inLanguage, PAGE.en.inLanguage], // App 本身支援繁體中文與英文（首屏說明列）
     description: plainText(content.hero.sub),
     url: page.url,
-    image: `${SITE_ORIGIN}/media/logo-512.png`,
+    image: `${SITE_ORIGIN}/media/logo-512.png?v=2`,
     publisher: { '@id': ORG_ID },
     featureList: content.features.chapters.map((c) => `${plainText(c.name)}${lang === 'zh' ? '：' : ': '}${plainText(c.lead)}`),
     offers: {

@@ -5,7 +5,7 @@
   <script src="/ga.js" async></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070912">
+  <meta name="theme-color" content="#000000">
   <!--
     Free resources download page (English, coaches). Linked from the Kit "Coach kit" form's
     confirmation (incentive) email. Not indexed, not in sitemap.xml; the PDFs under /en/free/files/
@@ -15,22 +15,22 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Your free coach kit | CoreFit</title>
   <meta name="description" content="Your free CoreFit Weekly Client Check-in Kit for personal trainers and small-group coaches, plus printable training resources for your clients.">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #070912;
-      --surface: #0E1220;
-      --surface-2: #151a2c;
+      --bg: #000000;
+      --surface: #151517;
+      --surface-2: #1F1F21;
       --line: rgba(255, 255, 255, 0.08);
       --line-strong: rgba(255, 255, 255, 0.16);
-      --text: #F4F6FB;
-      --text-2: #B4BBCC;
-      --text-3: #8A92A6;
-      --link: #8FB0FF;
-      --accent: #9C86FF;
-      --grad: linear-gradient(90deg, #2F6BFF, #7C4DFF);
+      --text: #F5F5F7;
+      --text-2: #B5B5BA;
+      --text-3: #8E8E93;
+      --link: #7AAFFF;
+      --accent: #7AAFFF;
+      --blue: #1A75FF;
     }
     * { box-sizing: border-box; }
     html, body { background: var(--bg); color: var(--text); }
@@ -55,7 +55,7 @@
     .hero { margin-top: 40px; max-width: 640px; }
     .eyebrow { margin: 0; color: var(--link); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     h1 { margin: 10px 0 14px; font-size: clamp(30px, 7vw, 42px); line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
-    h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 em { font-style: normal; color: var(--blue); }
     .lead { margin: 0; color: var(--text-2); font-size: 17px; }
     b, strong { color: var(--text); font-weight: 600; }
 
@@ -69,11 +69,11 @@
     .file h2 { margin: 2px 0 4px; font-size: 19px; line-height: 1.3; }
     .file p { margin: 0; color: var(--text-2); font-size: 15px; }
     .file .meta { margin-top: 6px; color: var(--text-3); font-size: 13px; }
-    .file.start { border-color: rgba(124, 77, 255, 0.45); background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--surface); }
+    .file.start { border-color: rgba(26, 117, 255, 0.45); background: radial-gradient(120% 160% at 0% 0%, rgba(26, 117, 255, 0.16), transparent 60%), var(--surface); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 9999px;
-      background: var(--grad); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
-      box-shadow: 0 10px 30px -12px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 10px 30px -12px rgba(26, 117, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .btn:active { transform: scale(0.98); }
 

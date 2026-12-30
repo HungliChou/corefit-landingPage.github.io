@@ -44,7 +44,7 @@ const Hero: React.FC<HeroProps> = ({ content, lang }) => {
              * CjkText 會在詞間插入 <wbr>，而 Chrome 即使在 white-space: nowrap 下也會在 <wbr> 換行。 */}
             <m.h1 id="hero-title" className="t-h1 text-ink" {...item(1, false)}>
               <span className="block">{hero.h1a}</span>
-              <span className="block text-grad">{hero.h1b}</span>
+              <span className="block text-brand">{hero.h1b}</span>
             </m.h1>
             <m.p className="copy mt-4 md:mt-7" {...item(2, false)}>
               <CjkText text={hero.sub} />

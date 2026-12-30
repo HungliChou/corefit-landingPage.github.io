@@ -94,7 +94,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           body: '設定目標、經驗、每週天數和{手邊器材}，AI 排出{ 8、12 或 16 週}的週期化計畫。之後每一週都先看你{練得如何，}{再排好下一週。}',
           bullets: ['持續學習個人化：AI 依你每週的紀錄與回報，{不斷優化下一週}', '先免費預覽整段計畫藍圖，{看完再決定}', '一輪練完看成果，{再接著練下一輪}'],
           tags: ['points'],
-          alt: '計畫週期卡：12 週計畫目前在第 3 週，顯示累積期與強化期的進度',
+          alt: 'AI 演進計畫：12 週計畫目前在第 4 週，教練說明這週為什麼加重量、為什麼減一組',
         },
         {
           ui: ['checkin'],
@@ -120,6 +120,16 @@ export const CONTENT: Record<Lang, ContentData> = {
           alt: '智能填重建議：每個動作原本的重量與次數被劃掉，箭頭後用淺藍色標出建議值，下方一行寫著調整原因（例如「上次每組都做到 13 下 → 加 2.5 公斤，次數回到 10 下」），右上有套用與拒絕按鈕',
         },
         {
+          ui: ['swap'],
+          name: '智能動作替換',
+          icon: ArrowLeftRight,
+          lead: '器材被佔用？{馬上找到能換的動作}',
+          body: '標出現在不能用的器材，App 依{動作模式}、{主要肌肉}和{器材}替其他動作{打分數，}{最像的排最前面，}{點一下就換好。}',
+          bullets: ['每個分數{怎麼算的都看得到，}{換之前}可以先看 3D 示範', '換過去的{重量先幫你估好}；免費看前 3 個，{Pro 看全部}'],
+          tags: ['free', 'pro'],
+          alt: '智能動作替換：槓鈴平板臥推的替代動作清單，啞鈴平板臥推 98 分、壺鈴平板臥推 94 分，每個動作旁邊有替換按鈕',
+        },
+        {
           ui: ['logging'],
           name: '訓練紀錄',
           icon: ListChecks,
@@ -141,13 +151,14 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           ui: ['demo'],
+          video: 'demo-3d',
           name: '360° 3D 動作示範',
           icon: Rotate3d,
           lead: '動作做對，再來加重',
           body: '1,000+ 個動作，每個都能{自己轉動 3D 人物，}{360° 看清每個細節，}{出力的肌肉會亮起來。}',
           bullets: ['附逐步教學要點，{依器材或部位搜尋}', '也能加上 YouTube 連結或{自己的筆記}'],
           tags: ['free'],
-          alt: '3D 動作示範：槓鈴背深蹲，出力的大腿與臀部肌肉發光標出',
+          alt: '3D 動作示範影片：人物做槓鈴深蹲，鏡頭繞一整圈，出力的大腿和臀部發光標出',
         },
         {
           ui: ['metrics'],
@@ -157,7 +168,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           body: '每個動作都有自己的個人紀錄、預估 1RM 趨勢、總訓練量，以及{重量與次數}的圖表。',
           bullets: ['練完自動{和上次比較}，也能產生{分享圖卡}', '用日曆排課、標記休息日，{連續訓練一看就知道}'],
           tags: ['free'],
-          alt: '動作指標：最大重量（1RM）走勢圖，標出最近一次的峰值',
+          alt: '動作指標：估算 1RM 趨勢圖，標出最近一次的峰值',
         },
       ],
       swipeHint: '左右滑動看更多',
@@ -169,12 +180,6 @@ export const CONTENT: Record<Lang, ContentData> = {
       eyebrow: '更多功能',
       title: '其他好用的地方',
       items: [
-        {
-          icon: ArrowLeftRight,
-          title: '替換動作建議',
-          body: '器材被佔用時，App 依相似度{排出能換的動作，}{重量也先幫你估好。}免費版看前 3 個，{Pro 看全部。}',
-          tag: 'pro',
-        },
         {
           icon: BookOpen,
           title: '官方計畫與課程',
@@ -242,7 +247,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       secondary: { label: '教練版方案', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-zh.webp', alt: '完成矩陣：每位學員每堂課的完成、未完成、請假、缺席' },
-        { src: '/coach/media/c9-zh.webp', alt: '套票與收款紀錄：剩餘堂數、到期日、金額與收款狀態，以及收益、收入與成本' },
+        { src: '/coach/media/c9-zh.webp', alt: '學員的套票：剩餘堂數、到期日、金額、成本與收款狀態' },
       ],
       teaser: {
         title: '你是教練？',
@@ -280,7 +285,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             '訓練紀錄、組間計時、離線記錄',
             '1,000+ 個 360° 3D 動作示範',
             '肌肉疲勞度、各項指標與個人紀錄',
-            '替換動作建議（前 3 個）',
+            '智能動作替換（前 3 個建議）',
             '部分官方計畫與課程',
             '可存 1 個計畫、2 個模板',
             '免費預覽 AI 演進計畫藍圖',
@@ -292,7 +297,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: '免費版的所有功能，再加上：',
           items: [
             '全部官方計畫與課程',
-            '全部替換動作建議',
+            '智能動作替換（全部建議）',
             '計畫與模板不限數量',
             '建立與編輯超級組',
             '把課表分享給一起練的夥伴',
@@ -523,7 +528,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Finish a round, see your results, then continue into the next one',
           ],
           tags: ['points'],
-          alt: 'Plan overview: week 3 of a 12-week plan with its accumulation and intensification blocks',
+          alt: "AI evolving plan: week 4 of 12, with the coach's note on why bench went up and one set came out",
         },
         {
           ui: ['checkin'],
@@ -547,6 +552,16 @@ export const CONTENT: Record<Lang, ContentData> = {
           bullets: ['Steps back after repeated misses, and eases off after a long break', 'Every exercise shows the reason; apply one by one or all at once'],
           tags: ['points'],
           alt: 'Smart Fill suggestions: each exercise shows its old weights and reps struck through, the suggestion in light blue after an arrow, a reason row below (for example, "Every set hit 13 last time → +2.5 kg, back to 10 reps"), and Apply and Reject buttons',
+        },
+        {
+          ui: ['swap'],
+          name: 'Smart exercise swaps',
+          icon: ArrowLeftRight,
+          lead: 'Equipment taken? Find a match in seconds',
+          body: "Mark what you can't use right now. CoreFit scores other exercises on movement pattern, main muscles, and equipment, puts the closest match first, and swaps it in with one tap.",
+          bullets: ['See how each score adds up, and check the 3D demo before you swap', 'Your starting weight is estimated for you. Free shows the top\u00a03; Pro shows them all'],
+          tags: ['free', 'pro'],
+          alt: 'Smart exercise swaps: alternatives to the barbell bench press, with dumbbell bench press at 98 points and kettlebell bench press at 94, each with a Swap button',
         },
         {
           ui: ['logging'],
@@ -573,13 +588,14 @@ export const CONTENT: Record<Lang, ContentData> = {
         },
         {
           ui: ['demo'],
+          video: 'demo-3d',
           name: '360° 3D exercise demos',
           icon: Rotate3d,
           lead: 'Get the form right, then add the weight',
           body: '1,000+ exercises in interactive 3D. Rotate each one a full 360° to study it from every side, and see the working muscles light up.',
           bullets: ['Step-by-step cues, searchable by equipment or muscle', 'Add YouTube links or your own notes'],
           tags: ['free'],
-          alt: '3D exercise demo: a barbell back squat with the working thigh and glute muscles glowing',
+          alt: '3D exercise demo video: a barbell back squat seen through a full turn, with the working thighs and glutes lit up',
         },
         {
           ui: ['metrics'],
@@ -604,12 +620,6 @@ export const CONTENT: Record<Lang, ContentData> = {
       eyebrow: 'More features',
       title: 'The details that help',
       items: [
-        {
-          icon: ArrowLeftRight,
-          title: 'Exercise swap suggestions',
-          body: 'Equipment taken? CoreFit ranks similar exercises and estimates your starting weight. Free shows the top\u00a03; Pro shows them all.',
-          tag: 'pro',
-        },
         {
           icon: BookOpen,
           title: 'Official programs & sessions',
@@ -677,7 +687,7 @@ export const CONTENT: Record<Lang, ContentData> = {
       secondary: { label: 'Coach pricing', href: '#plans' },
       shots: [
         { src: '/coach/media/c3-en.webp', alt: "Completion matrix: each student's sessions marked completed, overdue, excused or absent" },
-        { src: '/coach/media/c9-en.webp', alt: 'Packages and payment records: sessions left, expiry date, price and payment status, plus profit, revenue and cost' },
+        { src: '/coach/media/c9-en.webp', alt: "A student's package: sessions left, expiry date, price, cost and payment status" },
       ],
       teaser: {
         title: 'Coaching students?',
@@ -721,7 +731,7 @@ export const CONTENT: Record<Lang, ContentData> = {
             'Workout logging, rest timer, and offline mode',
             '1,000+ exercises in 360° 3D',
             'Muscle fatigue, exercise metrics, and personal records',
-            'Exercise swap suggestions (top\u00a03)',
+            'Smart exercise swaps (top\u00a03)',
             'Selected official programs and sessions',
             '1\u00a0saved program and 2\u00a0templates',
             'Free AI plan blueprint preview',
@@ -733,7 +743,7 @@ export const CONTENT: Record<Lang, ContentData> = {
           lead: 'Everything in Free, plus:',
           items: [
             'All official programs and sessions',
-            'Every exercise swap suggestion',
+            'Smart exercise swaps (every suggestion)',
             'Unlimited programs and\u00a0templates',
             'Create and edit supersets',
             'Share plans with friends',

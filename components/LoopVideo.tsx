@@ -24,7 +24,7 @@ interface LoopVideoProps {
 type ConnectionLike = { saveData?: boolean; effectiveType?: string };
 
 /** 是否允許自動載入並播放背景影片。所有判斷都包 try/catch，讀不到就當作允許。 */
-function canAutoplay(): boolean {
+export function canAutoplay(): boolean {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   } catch {

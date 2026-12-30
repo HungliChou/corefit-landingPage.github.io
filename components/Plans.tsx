@@ -32,7 +32,7 @@ const PlanCard: React.FC<{ plan: Plan; recommended: string }> = ({ plan, recomme
     </article>
   );
   if (!plan.highlight) return body;
-  return <div className="grad-frame h-full rounded-[25px] shadow-[0_30px_80px_-40px_rgba(47,107,255,0.6)]">{body}</div>;
+  return <div className="grad-frame h-full rounded-[25px] shadow-[0_30px_80px_-40px_rgba(26,117,255,0.6)]">{body}</div>;
 };
 
 const Plans: React.FC<{ content: ContentData }> = ({ content }) => {

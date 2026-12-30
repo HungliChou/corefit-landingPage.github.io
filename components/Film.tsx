@@ -34,7 +34,7 @@ const Film: React.FC<{ content: ContentData; lang: Lang }> = ({ content, lang })
         </div>
 
         <div className="text-center lg:col-span-6 lg:row-start-2 lg:self-start lg:text-left">
-          <p className="film-closing text-grad">
+          <p className="film-closing text-brand">
             <CjkText text={film.closing} tail={false} />
           </p>
         </div>

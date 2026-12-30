@@ -5,7 +5,7 @@
   <script src="/ga.js" async></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070912">
+  <meta name="theme-color" content="#000000">
   <!-- 教練轉傳給學員的安裝與加入說明（公測期間）。上架當天：步驟 1 改成 App Store 下載（見 README「上架當天切換清單」）。 -->
   <meta name="robots" content="noindex">
   <title>加入教練的學員名單｜CoreFit</title>
@@ -16,24 +16,24 @@
   <meta property="og:url" content="https://www.corefit-ai.com/join/">
   <meta property="og:title" content="你的教練邀請你用 CoreFit">
   <meta property="og:description" content="照著 5 個步驟安裝、把 ID 給教練、接受邀請，約 5 分鐘完成。iPhone 專用。">
-  <meta property="og:image" content="https://www.corefit-ai.com/media/og-zh.jpg">
+  <meta property="og:image" content="https://www.corefit-ai.com/media/og-zh.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #070912;
-      --surface: #0E1220;
-      --surface-2: #151a2c;
+      --bg: #000000;
+      --surface: #151517;
+      --surface-2: #1F1F21;
       --line: rgba(255, 255, 255, 0.08);
       --line-strong: rgba(255, 255, 255, 0.16);
-      --text: #F4F6FB;
-      --text-2: #B4BBCC;
-      --text-3: #8A92A6;
-      --link: #8FB0FF;
-      --grad: linear-gradient(90deg, #2F6BFF, #7C4DFF);
+      --text: #F5F5F7;
+      --text-2: #B5B5BA;
+      --text-3: #8E8E93;
+      --link: #7AAFFF;
+      --blue: #1A75FF;
     }
     * { box-sizing: border-box; }
     html, body { background: var(--bg); color: var(--text); }
@@ -63,7 +63,7 @@
     .step { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px 20px; }
     .step-head { display: flex; align-items: center; gap: 12px; }
     .num {
-      flex: none; width: 32px; height: 32px; border-radius: 9999px; background: var(--grad);
+      flex: none; width: 32px; height: 32px; border-radius: 9999px; background: var(--blue);
       display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff;
     }
     .step h2 { margin: 0; font-size: 19px; line-height: 1.35; }
@@ -83,8 +83,8 @@
     b, strong { color: var(--text); font-weight: 600; }
     .btn {
       display: flex; align-items: center; justify-content: center; margin-top: 16px; height: 52px; border-radius: 9999px;
-      background: var(--grad); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
-      box-shadow: 0 10px 30px -12px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+      box-shadow: 0 10px 30px -12px rgba(26, 117, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .btn:active { transform: scale(0.98); }
     .note { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; line-height: 1.65; }

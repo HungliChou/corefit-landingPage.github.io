@@ -4,19 +4,17 @@
  * 所以按鈕類別寫成 button.xxx / a.xxx 以提高權重，避免被 preflight 的 [type=button] 覆蓋。 */
 
 :root {
-  --bg: #070912;
-  --surface: #0e1220;
-  --surface-2: #151a2c;
+  --bg: #000000;
+  --surface: #151517;
+  --surface-2: #1F1F21;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #f4f6fb;
-  --text-2: #b4bbcc;
-  --text-3: #8a92a6;
-  --blue: #2f6bff;
-  --violet: #7c4dff;
-  --focus: #8fb0ff;
-  --chip: #c9d7ff;
-  --grad: linear-gradient(90deg, #2f6bff, #7c4dff);
+  --text: #F5F5F7;
+  --text-2: #B5B5BA;
+  --text-3: #8E8E93;
+  --blue: #1A75FF; /* App 的 AppColors.brandBlue：主按鈕一律實心，不用漸層 */
+  --focus: #7AAFFF;
+  --chip: #CFE2FF;
   --gutter: 16px;
   --nav-h: 56px;
   --sec-pad: 88px;
@@ -79,7 +77,7 @@ body.menu-open {
 }
 
 ::selection {
-  background: rgba(47, 107, 255, 0.35);
+  background: rgba(26, 117, 255, 0.35);
   color: #fff;
 }
 
@@ -97,7 +95,7 @@ body.menu-open {
 /* overflow-x: clip 不會建立捲動容器（sticky 照常運作）；只是把光暈裁在區塊內，避免水平捲動。 */
 .section { padding-block: var(--sec-pad); overflow-x: clip; }
 
-.band { background: #0b0e1a; }
+.band { background: #0C0C0E; }
 
 /* ---------- Typography ---------- */
 
@@ -187,28 +185,14 @@ body.menu-open {
   color: var(--text-3);
 }
 
-.text-grad {
-  background: linear-gradient(90deg, #6e97ff, #a68bff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  /* 讓斜體／下沿不被裁切 */
-  padding-bottom: 0.04em;
-}
-@media (forced-colors: active) {
-  .text-grad {
-    background: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-  }
-}
+/* 標題重點字：品牌藍（新 logo 右半的藍） */
+.text-brand { color: var(--blue); }
 
 .link-inline {
   white-space: nowrap;
   color: var(--focus);
   text-decoration: underline;
-  text-decoration-color: rgba(143, 176, 255, 0.45);
+  text-decoration-color: rgba(122, 175, 255, 0.45);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
@@ -241,9 +225,9 @@ a.btn-sm { height: 40px; padding: 0 18px; font-size: 14px; }
 
 a.btn-primary,
 button.btn-primary {
-  background: var(--grad);
+  background: var(--blue);
   color: #fff;
-  box-shadow: 0 10px 30px -12px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px -12px rgba(26, 117, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 a.btn-secondary,
 button.btn-secondary {
@@ -267,8 +251,8 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
   box-sizing: border-box;
   padding: 22px;
   border-radius: 24px;
-  border: 1px solid rgba(124, 77, 255, 0.45);
-  background: radial-gradient(120% 160% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--surface);
+  border: 1px solid rgba(26, 117, 255, 0.45);
+  background: radial-gradient(120% 160% at 0% 0%, rgba(26, 117, 255, 0.16), transparent 60%), var(--surface);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -295,8 +279,8 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
   width: 62px;
   height: 62px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, var(--blue), var(--violet));
-  box-shadow: 0 8px 22px rgba(47, 107, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: var(--blue);
+  box-shadow: 0 8px 22px rgba(26, 117, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transform: rotate(12deg);
   display: flex;
   align-items: center;
@@ -310,10 +294,7 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
 .notify-title { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--text); }
 .notify-title-em {
   white-space: nowrap;
-  background: linear-gradient(90deg, #6f8cff, #b08cff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--blue);
 }
 .notify-items { color: var(--text-2); font-size: 14px; line-height: 1.5; }
 .notify-offer {
@@ -322,14 +303,14 @@ a.btn-secondary:hover, button.btn-secondary:hover { background: var(--surface-2)
   gap: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(124, 77, 255, 0.12);
-  border: 1px solid rgba(156, 134, 255, 0.28);
-  color: #d9deea;
+  background: rgba(26, 117, 255, 0.12);
+  border: 1px solid rgba(122, 175, 255, 0.28);
+  color: #DCDCE0;
   font-size: 14.5px;
   line-height: 1.45;
 }
 .notify-offer b { color: var(--text); font-weight: 700; }
-.notify-offer__icon { flex: none; color: #b3a4ff; }
+.notify-offer__icon { flex: none; color: #7AAFFF; }
 .notify-form { display: flex; gap: 8px; }
 .notify-input {
   flex: 1 1 auto;
@@ -361,6 +342,11 @@ button.notify-btn { flex: none; }
   line-height: 1.5;
 }
 .notify-done__icon { flex: none; margin-top: 1px; color: var(--focus); }
+/* 平板直式：首屏文字欄只有約 420px，封面和標題改成上下排 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #top .notify-top { flex-direction: column; gap: 14px; }
+  #top .notify-copy { text-align: center; }
+}
 @media (max-width: 559px) {
   .notify-card { padding: 20px; gap: 14px; }
   .notify-top { flex-direction: column; gap: 14px; }
@@ -407,7 +393,7 @@ button.icon-btn:hover { background: var(--surface-2); }
   height: 6px;
   border-radius: 9999px;
   background: var(--focus);
-  box-shadow: 0 0 0 3px rgba(143, 176, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(122, 175, 255, 0.18);
   flex: none;
 }
 
@@ -424,9 +410,9 @@ button.icon-btn:hover { background: var(--surface-2); }
   white-space: nowrap;
 }
 .plan-badge--free { color: var(--text-2); background: var(--surface-2); }
-.plan-badge--points { color: #9db3ff; background: transparent; box-shadow: inset 0 0 0 1px rgba(47, 107, 255, 0.5); }
-.plan-badge--pro { color: #fff; background: var(--grad); }
-.plan-badge--coach { color: #fff; background: #614fff; }
+.plan-badge--points { color: #7AAFFF; background: transparent; box-shadow: inset 0 0 0 1px rgba(26, 117, 255, 0.5); }
+.plan-badge--pro { color: #fff; background: var(--blue); }
+.plan-badge--coach { color: #000; background: var(--text); }
 
 /* ---------- Surfaces ---------- */
 
@@ -438,14 +424,14 @@ button.icon-btn:hover { background: var(--surface-2); }
 
 .grad-frame {
   padding: 1px;
-  background: linear-gradient(135deg, rgba(47, 107, 255, 0.9), rgba(124, 77, 255, 0.9));
+  background: var(--blue);
 }
 
 .dot {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: var(--grad);
+  background: var(--blue);
   flex: none;
 }
 
@@ -473,21 +459,20 @@ button.icon-btn:hover { background: var(--surface-2); }
 
 /* 舞台：App 介面卡片從上緣露出，下緣淡出到卡片底色 */
 .feat__stage {
-  --glow: 47, 107, 255;
   position: relative;
   height: 196px;
   flex: none;
   overflow: hidden;
   background:
-    radial-gradient(70% 90% at 50% 0%, rgba(var(--glow), 0.30), transparent 72%),
-    linear-gradient(180deg, #10152a, var(--surface));
+    radial-gradient(70% 90% at 50% 0%, rgba(26, 117, 255, 0.16), transparent 72%),
+    linear-gradient(180deg, #1B1B1E, var(--surface));
 }
 .feat__stage::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
   height: 56px;
-  background: linear-gradient(180deg, rgba(14, 18, 32, 0), var(--surface));
+  background: linear-gradient(180deg, rgba(21, 21, 23, 0), var(--surface));
   pointer-events: none;
   z-index: 2;
 }
@@ -534,10 +519,10 @@ button.icon-btn:hover { background: var(--surface-2); }
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  color: #d3deff;
+  color: #CFE2FF;
   /* 最底層墊卡片底色：圖示跨在舞台下緣，半透明漸層底下不能透出 App 畫面 */
-  background: linear-gradient(135deg, rgba(47, 107, 255, 0.34), rgba(124, 77, 255, 0.30)), var(--surface);
-  box-shadow: inset 0 0 0 1px rgba(143, 176, 255, 0.22), 0 8px 20px -10px rgba(47, 107, 255, 0.8);
+  background: linear-gradient(rgba(26, 117, 255, 0.24), rgba(26, 117, 255, 0.24)), var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(122, 175, 255, 0.22), 0 8px 20px -10px rgba(26, 117, 255, 0.8);
 }
 .feat__tags { grid-area: tags; justify-self: end; display: inline-flex; flex-wrap: nowrap; gap: 6px; }
 .feat .plan-badge { height: 22px; padding: 0 8px; }
@@ -551,7 +536,7 @@ button.icon-btn:hover { background: var(--surface-2); }
 @media (min-width: 1280px) { .feat__name { font-size: 25px; } }
 
 /* 副標：一句話說明功能做什麼，比內文亮、比名稱小 */
-.feat__lead { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #dce2f0; text-wrap: balance; }
+.feat__lead { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #DCDCE0; text-wrap: balance; }
 :lang(zh) .feat__lead { font-weight: 500; text-wrap: wrap; }
 :lang(en) .feat__lead { font-weight: 600; line-height: 1.4; letter-spacing: -0.005em; }
 @media (min-width: 1280px) { .feat__lead { font-size: 17px; } }
@@ -585,7 +570,7 @@ button.icon-btn:hover { background: var(--surface-2); }
     height: auto;
     min-height: 100%;
     /* 只用光暈、不加底色漸層：舞台左緣才不會和文字欄之間出現一條接縫 */
-    background: radial-gradient(60% 60% at 62% 42%, rgba(var(--glow), 0.30), transparent 72%);
+    background: radial-gradient(60% 60% at 62% 42%, rgba(26, 117, 255, 0.16), transparent 72%);
   }
   .feat--wide .feat__body {
     flex: 1;
@@ -641,14 +626,24 @@ button.icon-btn:hover { background: var(--surface-2); }
   }
 }
 
-/* 動作示範的 3D 畫面：整張縮在舞台淡出帶上方（舞台高 − 上緣 22px − 淡出 56px − 8px），
-   人物從頭到腳都看得到 */
-.feat__ui--demo {
-  width: auto;
-  height: calc(100% - 86px);
-  max-width: calc(100% - 44px);
-  object-fit: contain;
+/* 動作示範：3D 人物轉一圈的循環影片，鋪滿整個舞台（影片底色和舞台相同，人物已避開下緣淡出帶）。
+   影片超過 5 秒會自動播放，所以右上角一定要有暫停鈕（WCAG 2.2.2）。 */
+.feat__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feat__toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: var(--text-2);
 }
+.feat__toggle::before { content: ""; position: absolute; inset: 5px; z-index: -1; border-radius: inherit; background: rgba(12, 12, 14, 0.7); border: 1px solid var(--line-strong); }
+.feat__toggle:hover { color: var(--text); }
 
 /* <1024：橫向滑動列 */
 .feat-rail {
@@ -697,13 +692,13 @@ button.icon-btn:disabled:hover { background: var(--surface); }
   aspect-ratio: 9 / 16;
   border-radius: 28px;
   overflow: hidden;
-  background: #0b0f1e;
+  background: #0C0C0E;
   border: 1px solid var(--line-strong);
-  box-shadow: 0 50px 120px -30px rgba(47, 107, 255, 0.45), 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 50px 120px -30px rgba(26, 117, 255, 0.45), 0 30px 60px -20px rgba(0, 0, 0, 0.7);
   isolation: isolate;
 }
 .video-card--film {
-  box-shadow: 0 40px 100px -30px rgba(124, 77, 255, 0.4);
+  box-shadow: 0 40px 100px -30px rgba(26, 117, 255, 0.4);
 }
 .video-card > img,
 .video-card > video {
@@ -723,7 +718,7 @@ button.icon-btn:disabled:hover { background: var(--surface); }
   position: absolute;
   inset: -15%;
   border-radius: 9999px;
-  background: radial-gradient(#2f6bff55, #7c4dff33, transparent 70%);
+  background: radial-gradient(#1A75FF44, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
   z-index: 0;
@@ -755,7 +750,7 @@ button.film-cover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, rgba(7, 9, 18, 0) 55%, rgba(7, 9, 18, 0.35) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%);
   cursor: pointer;
   z-index: 2;
   border-radius: inherit;
@@ -765,12 +760,12 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   width: 72px;
   height: 72px;
   border-radius: 9999px;
-  background: var(--grad);
+  background: var(--blue);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  box-shadow: 0 16px 40px -10px rgba(47, 107, 255, 0.75), 0 0 0 8px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px -10px rgba(26, 117, 255, 0.75), 0 0 0 8px rgba(255, 255, 255, 0.14);
 }
 @media (prefers-reduced-motion: no-preference) {
   .film-cover__disc { transition: transform 150ms var(--ease); }
@@ -784,8 +779,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 72% 32%, rgba(47, 107, 255, 0.28), transparent 70%),
-    radial-gradient(45% 40% at 88% 72%, rgba(124, 77, 255, 0.22), transparent 70%);
+    radial-gradient(60% 50% at 72% 32%, rgba(26, 117, 255, 0.24), transparent 70%);
   /* 光暈一律在 section 內淡出：下一個區塊是純底色，光暈若碰到邊界會留下一條水平硬切線。 */
   -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
@@ -793,8 +787,8 @@ button.film-cover:focus-visible { outline-offset: -4px; }
 @media (max-width: 1023px) {
   .hero-glow {
     background:
-      radial-gradient(80% 40% at 50% 70%, rgba(47, 107, 255, 0.26), transparent 70%),
-      radial-gradient(60% 30% at 70% 88%, rgba(124, 77, 255, 0.2), transparent 70%);
+      radial-gradient(80% 40% at 50% 70%, rgba(26, 117, 255, 0.26), transparent 70%),
+      radial-gradient(60% 30% at 70% 88%, rgba(26, 117, 255, 0.2), transparent 70%);
     /* 光暈中心靠近底部，半徑會超出 section；在邊界前淡出，避免下緣出現一條硬切線 */
     -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
@@ -841,23 +835,23 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   }
 }
 
-/* 上一個區塊是「運作方式」的 .band（#0b0e1a），漸層從同一個顏色開始，接縫才不會出現一條暗線；
+/* 上一個區塊是「運作方式」的 .band（#0C0C0E），漸層從同一個顏色開始，接縫才不會出現一條暗線；
  * 結尾回到頁面底色，接下一個「方案」區塊。 */
-.film-bg { background: linear-gradient(180deg, #0b0e1a 0%, #121a44 50%, #070912 100%); }
+.film-bg { background: linear-gradient(180deg, #0C0C0E 0%, #0A1C3D 50%, #000000 100%); }
 
 /* ---------- Coach（首頁教練版區塊） ---------- */
 
-/* 紫色光暈落在右側畫面後方，和上一區影片的藍色做出區隔 */
+/* 光暈落在右側畫面後方，和上一區影片的藍色做出區隔 */
 .coach-bg {
   background:
-    radial-gradient(48% 42% at 76% 46%, rgba(124, 77, 255, 0.22), transparent 72%),
+    radial-gradient(48% 42% at 76% 46%, rgba(26, 117, 255, 0.14), transparent 72%),
     var(--bg);
 }
 @media (max-width: 1023px) {
-  .coach-bg { background: radial-gradient(80% 30% at 50% 44%, rgba(124, 77, 255, 0.22), transparent 72%), var(--bg); }
+  .coach-bg { background: radial-gradient(80% 30% at 50% 44%, rgba(26, 117, 255, 0.14), transparent 72%), var(--bg); }
 }
 
-/* 兩張 App 畫面（720×949，本身是淡紫底的圓角卡）：並排、右邊那張往下錯開，不重疊 */
+/* 兩張 App 畫面（720×949，深灰底的圓角卡）：並排、右邊那張往下錯開，不重疊 */
 .coach-shots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -872,7 +866,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   border-radius: 18px;
   box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.9);
 }
-.coach-shot--front { grid-column: 1; grid-row: 1; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95), 0 0 70px -24px rgba(124, 77, 255, 0.6); }
+.coach-shot--front { grid-column: 1; grid-row: 1; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95), 0 0 70px -24px rgba(26, 117, 255, 0.6); }
 .coach-shot--back { grid-column: 2; grid-row: 1; margin-top: 48px; }
 @media (min-width: 1280px) { .coach-shots { width: min(100%, 540px); gap: 20px; } }
 
@@ -884,14 +878,14 @@ button.film-cover:focus-visible { outline-offset: -4px; }
 /* 奇數個功能點：兩欄時最後一個跨滿整列，右邊不留空格 */
 @media (min-width: 640px) { .coach-point:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .coach-point { display: flex; gap: 14px; padding-block: 18px; border-top: 1px solid var(--line); text-align: left; }
-.coach-point__icon { width: 40px; height: 40px; flex: none; background: rgba(124, 77, 255, 0.16); color: #c7b6ff; }
+.coach-point__icon { width: 40px; height: 40px; flex: none; background: rgba(26, 117, 255, 0.16); color: #7AAFFF; }
 
 /* 功能格（≥1024）最後一格的空位：「你是教練？」小卡，連到 #coach */
 .feat--teaser {
   background:
-    radial-gradient(90% 70% at 50% 0%, rgba(124, 77, 255, 0.24), transparent 70%),
+    radial-gradient(90% 70% at 50% 0%, rgba(26, 117, 255, 0.24), transparent 70%),
     var(--surface);
-  border-color: rgba(143, 176, 255, 0.22);
+  border-color: rgba(122, 175, 255, 0.22);
 }
 .feat-teaser {
   display: flex;
@@ -924,14 +918,14 @@ button.film-cover:focus-visible { outline-offset: -4px; }
 }
 .site-header.is-scrolled,
 .site-header.is-open {
-  background: rgba(7, 9, 18, 0.72);
+  background: rgba(0, 0, 0, 0.72);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom-color: var(--line);
 }
 /* 選單展開時改由下拉面板負責 blur：父層若也有 backdrop-filter，Chrome 會讓子層面板的 blur／底色失效而透出底下內容。 */
 .site-header.is-open {
-  background: rgba(7, 9, 18, 0.96);
+  background: rgba(0, 0, 0, 0.96);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -945,7 +939,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   left: 0;
   right: 0;
   top: 100%;
-  background: rgba(7, 9, 18, 0.96);
+  background: rgba(0, 0, 0, 0.96);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
@@ -959,7 +953,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   right: 0;
   top: 56px;
   bottom: 0;
-  background: rgba(7, 9, 18, 0.7);
+  background: rgba(0, 0, 0, 0.7);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
@@ -1022,7 +1016,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(47, 107, 255, 0.14);
+  background: rgba(26, 117, 255, 0.14);
   color: var(--focus);
   display: inline-flex;
   align-items: center;
@@ -1037,7 +1031,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   height: 48px;
   border-radius: 9999px;
   padding: 1px;
-  background: var(--grad);
+  background: var(--blue);
   flex: none;
 }
 .step-num > span {
@@ -1047,7 +1041,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: #0b0e1a;
+  background: #0C0C0E;
   font-family: "Mona Sans", system-ui, sans-serif;
   font-weight: 800;
   font-size: 18px;
@@ -1084,8 +1078,8 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   aspect-ratio: 1.6;
   transform: translate(-50%, -50%);
   background:
-    radial-gradient(50% 50% at 40% 50%, rgba(47, 107, 255, 0.22), transparent 70%),
-    radial-gradient(50% 50% at 62% 55%, rgba(124, 77, 255, 0.18), transparent 70%);
+    radial-gradient(50% 50% at 40% 50%, rgba(26, 117, 255, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 62% 55%, rgba(26, 117, 255, 0.18), transparent 70%);
   filter: blur(20px);
   pointer-events: none;
 }
@@ -1113,7 +1107,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
 /* 推薦方案：稍微浮起的底色＋頂部光暈 */
 .plan-card--highlight {
   background:
-    radial-gradient(80% 60% at 50% 0%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(80% 60% at 50% 0%, rgba(26, 117, 255, 0.16), transparent 70%),
     var(--surface-2);
 }
 .plan-label {
@@ -1126,7 +1120,7 @@ button.film-cover:focus-visible { outline-offset: -4px; }
   font-weight: 600;
   line-height: 1;
   color: #fff;
-  background: var(--grad);
+  background: var(--blue);
   white-space: nowrap;
 }
 :lang(zh) .copy.film-copy { max-width: 26em; }

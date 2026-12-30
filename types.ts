@@ -11,9 +11,11 @@ export interface InlineLink {
 }
 
 /** 功能卡片用的 App 介面裁圖（public/media/ui-{zh,en}-<name>.webp）。 */
-export type UiShot = 'plan' | 'setup' | 'checkin' | 'smartfill' | 'logging' | 'fatigue' | 'demo' | 'metrics' | 'calendar' | 'matrix';
+export type UiShot = 'plan' | 'setup' | 'checkin' | 'smartfill' | 'logging' | 'fatigue' | 'swap' | 'demo' | 'metrics' | 'calendar' | 'matrix';
 
 export interface Chapter {
+  /** 有值時舞台改放循環影片（public/media/<video>.mp4 與 <video>-poster.webp），不用 ui 圖。 */
+  video?: string;
   /** 卡片配圖：第一張是主圖；第二張只在桌機大卡上疊在主圖後方。 */
   ui: [UiShot] | [UiShot, UiShot];
   /** 功能名稱，卡片的主標題（h3），例如「智能填重」。 */
